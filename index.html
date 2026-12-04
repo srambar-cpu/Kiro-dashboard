@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101722">
+<title>Kiro Dashboard</title>
+<style>
+:root {
+  --bg:#0d131d;
+  --panel:#151f2d;
+  --panel2:#1b2939;
+  --border:#29394c;
+  --blue:#79ccf5;
+  --blue2:#b8eaff;
+  --text:#edf6ff;
+  --muted:#91a4b8;
+  --green:#75d6a2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:255px;
+  background:#111a27;
+  border-right:1px solid var(--border);
+  padding:23px 15px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:5;
+  overflow-y:auto;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 10px 25px;
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  width:43px;height:43px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#b8eaff,#559bc7);
+  color:#102338;
+  font-size:23px;font-weight:900;
+}
+.brand strong {font-size:20px;letter-spacing:2px}
+.brand small {
+  display:block;color:var(--blue);font-size:10px;
+  letter-spacing:2px;margin-top:3px
+}
+.nav-title {
+  color:#63788f;font-size:10px;font-weight:800;
+  letter-spacing:1.5px;padding:23px 11px 9px
+}
+.nav-btn {
+  width:100%;display:flex;align-items:center;
+  gap:12px;padding:12px 13px;margin:3px 0;
+  color:var(--muted);background:transparent;
+  border:0;border-radius:10px;text-align:left;
+  transition:.2s
+}
+.nav-btn:hover,.nav-btn.active {
+  background:#20354a;color:var(--blue2)
+}
+.nav-btn.active {box-shadow:inset 3px 0 var(--blue)}
+.nav-icon {width:21px;text-align:center;font-size:17px}
+.sidebar-bottom {
+  margin-top:30px;padding:14px 11px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:12px;line-height:1.7
+}
+.main {
+  margin-left:255px;width:calc(100% - 255px);
+  min-width:0
+}
+.topbar {
+  height:72px;padding:0 32px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:#101925;
+  position:sticky;top:0;z-index:3
+}
+.top-left {display:flex;align-items:center;gap:13px}
+.topbar small {color:var(--muted)}
+.status {
+  border:1px solid #315b4a;color:var(--green);
+  background:#19352c;padding:6px 11px;
+  border-radius:30px;font-size:11px
+}
+.menu-toggle {
+  display:none;background:transparent;color:var(--text);
+  border:0;font-size:24px
+}
+.content {max-width:1150px;margin:auto;padding:35px 32px 60px}
+.page {display:none}
+.page.active {display:block;animation:fade .2s ease}
+@keyframes fade {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1 {font-size:28px;margin:0 0 8px}
+h2 {font-size:17px;margin:0 0 8px}
+p {color:var(--muted);line-height:1.6}
+.subtitle {margin:0 0 27px;font-size:14px}
+.grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;margin-top:20px
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;padding:21px
+}
+.card p {font-size:13px;margin:7px 0 0}
+.stat {
+  display:flex;align-items:center;gap:15px;
+  min-height:115px
+}
+.stat-icon {
+  width:46px;height:46px;border-radius:13px;
+  background:#20374c;display:grid;place-items:center;
+  color:var(--blue);font-size:21px
+}
+.stat strong {font-size:23px}
+.stat small {display:block;color:var(--muted);margin-top:5px}
+.welcome {
+  background:linear-gradient(115deg,#1b354b,#172332 65%,#263c51);
+  border:1px solid #35536b;border-radius:18px;
+  padding:28px;position:relative;overflow:hidden
+}
+.welcome h1 {font-size:30px}
+.welcome p {max-width:550px}
+.welcome .mascot {
+  position:absolute;right:28px;top:15px;
+  font-size:78px;opacity:.85
+}
+.tag {
+  display:inline-block;border:1px solid #41627a;
+  border-radius:30px;padding:5px 10px;
+  color:var(--blue2);font-size:10px;
+  letter-spacing:1px;margin-bottom:13px
+}
+.section-head {
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  margin:28px 0 13px
+}
+.btn {
+  background:var(--blue);color:#102033;
+  border:0;border-radius:9px;
+  padding:10px 16px;font-weight:750
+}
+.btn:hover {background:var(--blue2)}
+.btn.secondary {
+  background:#243448;color:var(--text);
+  border:1px solid var(--border)
+}
+.btn.danger {background:#492b35;color:#ffc4cc}
+.field {margin:17px 0}
+.field label {
+  display:block;font-size:13px;
+  font-weight:650;margin-bottom:8px
+}
+.field input,.field select {
+  width:100%;background:#101a27;
+  color:var(--text);border:1px solid var(--border);
+  border-radius:9px;padding:12px;
+  outline:none
+}
+.field input:focus,.field select:focus {
+  border-color:var(--blue)
+}
+.help {font-size:11px;color:var(--muted);margin-top:6px}
+.setting-row {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+  padding:15px 0;border-bottom:1px solid var(--border)
+}
+.setting-row:last-child {border-bottom:0}
+.setting-row strong {font-size:13px}
+.setting-row small {
+  display:block;color:var(--muted);
+  font-size:11px;margin-top:5px
+}
+.switch {
+  width:43px;height:24px;position:relative;flex-shrink:0
+}
+.switch input {display:none}
+.slider {
+  position:absolute;inset:0;background:#465467;
+  border-radius:20px;transition:.2s
+}
+.slider:before {
+  content:"";position:absolute;width:18px;height:18px;
+  left:3px;top:3px;background:white;
+  border-radius:50%;transition:.2s
+}
+.switch input:checked + .slider {background:#559ec8}
+.switch input:checked + .slider:before {transform:translateX(19px)}
+.notice {
+  background:#1b3043;border:1px solid #35546d;
+  border-radius:10px;padding:14px;
+  color:#c3e9ff;font-size:12px;line-height:1.6
+}
+.module-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;margin-top:18px
+}
+.module {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:17px
+}
+.module .emoji {font-size:24px}
+.module h2 {margin-top:12px}
+.module small {color:var(--muted)}
+.coming {
+  display:inline-block;margin-top:13px;
+  color:#a7bacd;font-size:10px;
+  border:1px solid var(--border);
+  border-radius:20px;padding:4px 9px
+}
+.footer {
+  text-align:center;color:#63788f;
+  font-size:11px;margin-top:42px
+}
+.toast {
+  position:fixed;bottom:22px;left:50%;
+  transform:translate(-50%,20px);
+  background:#203c50;border:1px solid #4a718d;
+  padding:12px 18px;border-radius:10px;
+  color:white;font-size:13px;opacity:0;
+  pointer-events:none;transition:.25s;z-index:20
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.25s;box-shadow:10px 0 30px #0007
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0;width:100%}
+  .menu-toggle {display:block}
+  .topbar {padding:0 17px}
+  .content {padding:25px 16px 45px}
+  .grid,.module-grid {grid-template-columns:1fr}
+  .welcome {padding:22px}
+  .welcome .mascot {right:15px;top:20px;font-size:48px;opacity:.45}
+  h1 {font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">K</div>
+    <div>
+      <strong>KIRO</strong>
+      <small>DASHBOARD</small>
+    </div>
+  </div>
+
+  <div class="nav-title">GENERAL</div>
+  <button class="nav-btn active" data-page="overview">
+    <span class="nav-icon">⌂</span> Inicio
+  </button>
+  <button class="nav-btn" data-page="server">
+    <span class="nav-icon">▣</span> Mi servidor
+  </button>
+  <button class="nav-btn" data-page="announcements">
+    <span class="nav-icon">♢</span> Anuncios
+  </button>
+
+  <div class="nav-title">MÓDULOS</div>
+  <button class="nav-btn" data-page="modules">
+    <span class="nav-icon">✧</span> Funciones de Kiro
+  </button>
+  <button class="nav-btn" data-page="moderation">
+    <span class="nav-icon">🛡</span> Moderación
+  </button>
+  <button class="nav-btn" data-page="security">
+    <span class="nav-icon">🔒</span> Seguridad
+  </button>
+  <button class="nav-btn" data-page="welcome">
+    <span class="nav-icon">👋</span> Bienvenida
+  </button>
+  <button class="nav-btn" data-page="tickets">
+    <span class="nav-icon">🎫</span> Tickets
+  </button>
+  <button class="nav-btn" data-page="economy">
+    <span class="nav-icon">💰</span> Economía
+  </button>
+
+  <div class="sidebar-bottom">
+    ❄️ Kiro · Un neko en tu servidor.<br>
+    Panel de configuración · Versión 0.1
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="top-left">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div>
+      <strong>Kiro Dashboard</strong><br>
+      <small>Centro de configuración</small>
+    </div>
+  </div>
+  <span class="status">● Vista previa</span>
+</header>
+
+<div class="content">
+
+<section class="page active" id="overview">
+  <div class="welcome">
+    <span class="tag">KIRO CONTROL CENTER</span>
+    <h1>¡Hola, administrador! ❄️</h1>
+    <p>Bienvenido al centro de configuración de Kiro. Desde aquí podrás administrar las funciones y preferencias de tu servidor.</p>
+    <div class="mascot">🐱</div>
+  </div>
+
+  <div class="section-head">
+    <h2>Resumen del panel</h2>
+  </div>
+  <div class="grid">
+    <div class="card stat">
+      <div class="stat-icon">▣</div>
+      <div><strong>1</strong><small>Servidor de demostración</small></div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">♢</div>
+      <div><strong>0</strong><small>Anuncios configurados</small></div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">⚙</div>
+      <div><strong>0</strong><small>Módulos configurados</small></div>
+    </div>
+    <div class="card stat">
+      <div class="stat-icon">❄</div>
+      <div><strong>0.1</strong><small>Versión del Dashboard</small></div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Accesos rápidos</h2></div>
+  <div class="grid">
+    <div class="card">
+      <h2>♢ Anuncios</h2>
+      <p>Configura dónde recibir los comunicados oficiales de Kiro.</p>
+      <button class="btn secondary" data-go="announcements">Configurar</button>
+    </div>
+    <div class="card">
+      <h2>⚙ Servidor</h2>
+      <p>Personaliza los ajustes generales de tu comunidad.</p>
+      <button class="btn secondary" data-go="server">Abrir ajustes</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="server">
+  <h1>Mi servidor</h1>
+  <p class="subtitle">Preferencias generales de Kiro para esta comunidad.</p>
+  <div class="notice">
+    Esta es una configuración de demostración. La conexión con Discord permitirá identificar el servidor y sus canales posteriormente.
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Configuración general</h2>
+    <div class="field">
+      <label>Nombre de referencia del servidor</label>
+      <input id="serverName" placeholder="Mi comunidad">
+    </div>
+    <div class="field">
+      <label>Idioma de Kiro</label>
+      <select id="language">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Prefijo de comandos</label>
+      <input id="prefix" maxlength="5" value="!">
+      <div class="help">Ejemplo: !help</div>
+    </div>
+    <button class="btn" id="saveServer">Guardar configuración</button>
+  </div>
+</section>
+
+<section class="page" id="announcements">
+  <h1>Centro de anuncios</h1>
+  <p class="subtitle">Decide cómo y dónde recibir las comunicaciones oficiales de Kiro.</p>
+
+  <div class="notice">
+    Los anuncios oficiales pueden incluir mantenimientos, actualizaciones, novedades, interrupciones y avisos importantes. El envío real se habilitará al conectar el bot con el backend.
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Canal de anuncios oficiales</h2>
+    <p>Escribe el nombre o identificador del canal de Discord que deseas utilizar.</p>
+    <div class="field">
+      <label>Canal de destino</label>
+      <input id="announcementChannel" placeholder="ej. anuncios-kiro o ID del canal">
+      <div class="help">Más adelante podremos seleccionar los canales directamente desde Discord.</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Recibir anuncios oficiales</strong><small>Permitir comunicados globales de Kiro.</small></div>
+      <label class="switch"><input id="globalEnabled" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><strong>Mantenimientos</strong><small>Interrupciones y trabajos programados.</small></div>
+      <label class="switch"><input id="maintenance" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><strong>Actualizaciones</strong><small>Nuevas versiones y mejoras.</small></div>
+      <label class="switch"><input id="updates" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><strong>Novedades</strong><small>Funciones y anuncios generales.</small></div>
+      <label class="switch"><input id="news" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><strong>Avisos importantes</strong><small>Comunicaciones urgentes y de seguridad.</small></div>
+      <label class="switch"><input id="important" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div style="margin-top:20px">
+      <button class="btn" id="saveAnnouncements">Guardar preferencias</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:17px">
+    <h2>Notificaciones para administradores</h2>
+    <p>En el futuro, Kiro podrá enviar avisos dirigidos al administrador del servidor cuando necesite informar de una situación importante.</p>
+    <div class="setting-row">
+      <div><strong>Activar avisos administrativos</strong><small>Notificaciones relacionadas con el funcionamiento de Kiro.</small></div>
+      <label class="switch"><input id="adminAlerts" type="checkbox" checked><span class="slider"></span></label>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="modules">
+  <h1>Funciones de Kiro</h1>
+  <p class="subtitle">Todos los módulos que formarán parte del bot.</p>
+  <div class="module-grid">
+    <div class="module"><span class="emoji">🛡️</span><h2>Moderación</h2><small>Administración y moderación del servidor.</small><br><span class="coming">En desarrollo</span></div>
+    <div class="module"><span class="emoji">🔒</span><h2>Seguridad</h2><small>Protección de comunidades y registros.</small><br><span class="coming">En desarrollo</span></div>
+    <div class="module"><span class="emoji">👋</span><h2>Bienvenida</h2><small>Mensajes de entrada y despedida.</small><br><span class="coming">En desarrollo</span></div>
+    <div class="module"><span class="emoji">🎫</span><h2>Tickets</h2><small>Sistema de atención y soporte.</small><br><span class="coming">En desarrollo</span></div>
+    <div class="module"><span class="emoji">💰</span><h2>Economía</h2><small>Monedas, recompensas y actividades.</small><br><span class="coming">En desarrollo</span></div>
+    <div class="module"><span class="emoji">🎮</span><h2>Diversión</h2><small>Juegos y entretenimiento.</small><br><span class="coming">En desarrollo</span></div>
+  </div>
+</section>
+
+<section class="page" id="moderation">
+  <h1>Moderación</h1>
+  <p class="subtitle">Herramientas para administrar tu comunidad.</p>
+  <div class="card"><h2>Próximamente</h2><p>Configuraremos advertencias, sanciones, registros, filtros y permisos de moderación.</p></div>
+</section>
+
+<section class="page" id="security">
+  <h1>Seguridad</h1>
+  <p class="subtitle">Protección y prevención de abusos.</p>
+  <div class="card"><h2>Próximamente</h2><p>Prepararemos filtros antispam, protección contra ataques y registros de seguridad.</p></div>
+</section>
+
+<section class="page" id="welcome">
+  <h1>Bienvenida</h1>
+  <p class="subtitle">Personaliza la experiencia de los nuevos miembros.</p>
+  <div class="card"><h2>Próximamente</h2><p>Podrás elegir el canal de bienvenida, mensajes, despedidas y personalización.</p></div>
+</section>
+
+<section class="page" id="tickets">
+  <h1>Tickets</h1>
+  <p class="subtitle">Sistema de soporte para tu comunidad.</p>
+  <div class="card"><h2>Próximamente</h2><p>Configuraremos categorías, paneles de tickets, permisos y canales de soporte.</p></div>
+</section>
+
+<section class="page" id="economy">
+  <h1>Economía</h1>
+  <p class="subtitle">Administra la economía de tu servidor.</p>
+  <div class="card"><h2>Próximamente</h2><p>Configuraremos monedas, recompensas, tiendas y actividades.</p></div>
+</section>
+
+<div class="footer">
+  Kiro · Un neko en tu servidor. 🐾<br>
+  Dashboard 0.1 · Interfaz inicial de demostración
+</div>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast">Configuración guardada</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-btn");
+const sidebar = document.getElementById("sidebar");
+const toast = document.getElementById("toast");
+
+function showPage(id) {
+  pages.forEach(p => p.classList.toggle("active",p.id===id));
+  navButtons.forEach(b => b.classList.toggle("active",b.dataset.page===id));
+  sidebar.classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(btn => {
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.go));
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+  sidebar.classList.toggle("open");
+});
+
+function notify(message) {
+  toast.textContent=message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+function save(key,ids) {
+  const data={};
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    data[id]=el.type==="checkbox"?el.checked:el.value;
+  });
+  localStorage.setItem("kiro_"+key,JSON.stringify(data));
+  notify("Preferencias guardadas en este dispositivo.");
+}
+
+function load(key,ids) {
+  try {
+    const data=JSON.parse(localStorage.getItem("kiro_"+key)||"{}");
+    ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(data[id]!==undefined) {
+        if(el.type==="checkbox")el.checked=data[id];
+        else el.value=data[id];
+      }
+    });
+  } catch(e) {}
+}
+
+const serverFields=["serverName","language","prefix"];
+const announcementFields=[
+  "announcementChannel","globalEnabled","maintenance",
+  "updates","news","important","adminAlerts"
+];
+
+document.getElementById("saveServer").addEventListener("click",()=>{
+  save("server",serverFields);
+});
+
+document.getElementById("saveAnnouncements").addEventListener("click",()=>{
+  save("announcements",announcementFields);
+});
+
+load("server",serverFields);
+load("announcements",announcementFields);
+</script>
+</body>
+</html>
