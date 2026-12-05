@@ -299,7 +299,7 @@ async function verifyDashboardAccess(session) {
     }
 
     const { data, error } = await supabaseClient.functions.invoke(
-      "verify-discord-access",
+      "verify-discord-access-",
       { body: { providerToken: session.provider_token } }
     );
 
