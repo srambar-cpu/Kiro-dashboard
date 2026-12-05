@@ -17,6 +17,12 @@ button,input,select{font:inherit}button{cursor:pointer}
 body:not(.authenticated) .app{display:none}
 .auth-screen{min-height:100vh;display:grid;place-items:center;padding:22px}
 body.authenticated .auth-screen{display:none}
+.access-denied{display:none;min-height:100vh;place-items:center;padding:22px;background:var(--bg)}
+body.access-denied-active .auth-screen{display:none}
+body.access-denied-active .access-denied{display:grid}
+.denied-card{width:min(100%,460px);background:var(--panel);border:1px solid #59404a;border-radius:20px;padding:30px;text-align:center;box-shadow:0 20px 70px #0005}
+.denied-card h2{font-size:22px;margin:10px 0}
+.denied-card p{font-size:14px;line-height:1.65}
 .auth-card{width:min(100%,430px);background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px;text-align:center;box-shadow:0 20px 70px #0005}
 .auth-logo{width:64px;height:64px;margin:0 auto 16px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#b8eaff,#559bc7);color:#102338;font-size:34px;font-weight:900}
 .auth-card h1{font-size:25px;margin:0 0 8px}.auth-card p{font-size:14px;color:var(--muted);line-height:1.6}
@@ -94,6 +100,15 @@ h1{font-size:28px;margin:0 0 8px}h2{font-size:17px;margin:0 0 8px}p{color:var(--
   </div>
 </div>
 
+<div class="access-denied" id="accessDenied">
+  <div class="denied-card">
+    <div class="auth-logo">K</div>
+    <h2>Acceso no disponible</h2>
+    <p id="deniedMessage">Necesitas administrar al menos un servidor de Discord donde Kiro esté instalado.</p>
+    <button class="btn secondary" id="deniedLogout">Cerrar sesión</button>
+  </div>
+</div>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="logo">K</div><div><strong>KIRO</strong><small>DASHBOARD</small></div></div>
@@ -147,7 +162,11 @@ h1{font-size:28px;margin:0 0 8px}h2{font-size:17px;margin:0 0 8px}p{color:var(--
 
 <section class="page" id="server">
   <h1>Mi servidor</h1><p class="subtitle">Preferencias generales de Kiro para esta comunidad.</p>
-  <div class="notice">La autenticación con Discord ya está conectada. La selección de servidores y la comprobación de permisos se incorporarán mediante una integración segura con Discord.</div>
+  <div class="notice">Estos son los servidores donde tienes permisos de administración y donde Kiro está instalado. Solo podrás configurar los servidores que aparecen aquí.</div>
+  <div class="card" style="margin-top:18px">
+    <h2>Seleccionar servidor</h2>
+    <div class="field"><label>Servidor autorizado</label><select id="serverSelect"><option value="">Cargando servidores...</option></select><div class="help">La lista se verifica desde Supabase y Discord al iniciar sesión.</div></div>
+  </div>
   <div class="card" style="margin-top:18px">
     <h2>Configuración general</h2>
     <div class="field"><label>Nombre de referencia del servidor</label><input id="serverName" placeholder="Mi comunidad"><div class="help">Campo local temporal; todavía no identifica un servidor real de Discord.</div></div>
@@ -202,11 +221,13 @@ h1{font-size:28px;margin:0 0 8px}h2{font-size:17px;margin:0 0 8px}p{color:var(--
 /* Configuración pública de Supabase. Nunca colocar aquí una clave sb_secret_ o service_role. */
 const SUPABASE_URL = "https://xeakomjtrsjazwukfvaq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HX-QYhSedsRtI9SNow334Q_1VKAMUav";
-
 const authError = document.getElementById("authError");
 const loginButton = document.getElementById("discordLogin");
 const supabaseReady = !!(window.supabase && window.supabase.createClient);
 let supabaseClient = null;
+let verificationInProgress = false;
+let lastVerifiedSession = null;
+let authorizedGuilds = [];
 
 function showAuthError(message) {
   authError.textContent = message;
@@ -214,10 +235,9 @@ function showAuthError(message) {
 }
 function setAuthenticated(user) {
   if (!user) {
-    document.body.classList.remove("authenticated");
+    document.body.classList.remove("authenticated", "access-denied-active");
     return;
   }
-  document.body.classList.add("authenticated");
   const metadata = user.user_metadata || {};
   const displayName = metadata.full_name || metadata.name || metadata.preferred_username || user.email || "Usuario de Discord";
   document.getElementById("userName").textContent = displayName;
@@ -231,18 +251,106 @@ function setAuthenticated(user) {
     avatarElement.style.display = "none";
   }
 }
+function showAccessDenied(message) {
+  document.body.classList.remove("authenticated");
+  document.body.classList.add("access-denied-active");
+  document.getElementById("deniedMessage").textContent =
+    message || "Necesitas administrar al menos un servidor de Discord donde Kiro esté instalado.";
+}
+function fillGuildSelector(guilds) {
+  authorizedGuilds = Array.isArray(guilds) ? guilds : [];
+  const select = document.getElementById("serverSelect");
+  select.innerHTML = "";
+  authorizedGuilds.forEach(guild => {
+    const option = document.createElement("option");
+    option.value = guild.id;
+    option.textContent = guild.name;
+    select.appendChild(option);
+  });
+  if (authorizedGuilds.length === 0) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "No hay servidores autorizados";
+    select.appendChild(option);
+  }
+  const stat = document.querySelector("#overview .stat strong");
+  if (stat) stat.textContent = String(authorizedGuilds.length);
+  const statLabel = document.querySelector("#overview .stat small");
+  if (statLabel) statLabel.textContent = "Servidores disponibles";
+}
+async function verifyDashboardAccess(session) {
+  if (!session || !session.user) {
+    document.body.classList.remove("authenticated", "access-denied-active");
+    return;
+  }
+  if (verificationInProgress || lastVerifiedSession === session.access_token) return;
+  verificationInProgress = true;
+  lastVerifiedSession = session.access_token;
+  document.body.classList.remove("authenticated", "access-denied-active");
+  authError.style.display = "none";
+
+  try {
+    if (!session.provider_token) {
+      lastVerifiedSession = null;
+      showAuthError("Discord no entregó el permiso para consultar tus servidores. Pulsa el botón e inicia sesión nuevamente.");
+      loginButton.disabled = false;
+      loginButton.textContent = "Volver a conectar Discord";
+      return;
+    }
+
+    const { data, error } = await supabaseClient.functions.invoke(
+      "verify-discord-access",
+      { body: { providerToken: session.provider_token } }
+    );
+
+    if (error) {
+      console.error("Error al verificar acceso:", error);
+      lastVerifiedSession = null;
+      showAuthError("No se pudo verificar tu acceso con Kiro. Comprueba que la función esté desplegada e inténtalo de nuevo.");
+      loginButton.disabled = false;
+      loginButton.textContent = "Reintentar verificación";
+      return;
+    }
+
+    if (!data || data.authorized !== true) {
+      showAccessDenied(
+        data && data.message
+          ? data.message
+          : "No tienes un servidor donde coincidan los permisos de administración y la instalación de Kiro."
+      );
+      return;
+    }
+
+    fillGuildSelector(data.guilds);
+    setAuthenticated(session.user);
+    document.body.classList.add("authenticated");
+  } catch (error) {
+    console.error("Error inesperado de acceso:", error);
+    lastVerifiedSession = null;
+    showAuthError("Ocurrió un error al comprobar tus servidores. Inténtalo nuevamente.");
+    loginButton.disabled = false;
+    loginButton.textContent = "Reintentar verificación";
+  } finally {
+    verificationInProgress = false;
+  }
+}
+
 if (!supabaseReady) {
   loginButton.disabled = true;
   showAuthError("No se pudo cargar la biblioteca de autenticación. Comprueba tu conexión e inténtalo de nuevo.");
 } else {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
   loginButton.addEventListener("click", async () => {
     loginButton.disabled = true;
     loginButton.textContent = "Conectando con Discord...";
     authError.style.display = "none";
     const { error } = await supabaseClient.auth.signInWithOAuth({
       provider: "discord",
-      options: { redirectTo: window.location.origin + window.location.pathname }
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+        scopes: "identify email guilds"
+      }
     });
     if (error) {
       showAuthError("No se pudo iniciar sesión: " + error.message);
@@ -252,19 +360,40 @@ if (!supabaseReady) {
   });
 
   supabaseClient.auth.getSession().then(({ data, error }) => {
-    if (error) showAuthError("No se pudo comprobar la sesión: " + error.message);
-    setAuthenticated(data && data.session ? data.session.user : null);
+    if (error) {
+      showAuthError("No se pudo comprobar la sesión: " + error.message);
+      return;
+    }
+    const session = data && data.session ? data.session : null;
+    if (session) verifyDashboardAccess(session);
   });
 
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    setAuthenticated(session ? session.user : null);
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT" || !session) {
+      lastVerifiedSession = null;
+      document.body.classList.remove("authenticated", "access-denied-active");
+      loginButton.disabled = false;
+      loginButton.textContent = "Continuar con Discord";
+      return;
+    }
+    if (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED") {
+      verifyDashboardAccess(session);
+    }
   });
 
-  document.getElementById("logoutButton").addEventListener("click", async () => {
+  async function logout() {
+    lastVerifiedSession = null;
     const { error } = await supabaseClient.auth.signOut();
-    if (error) notify("No se pudo cerrar sesión: " + error.message);
-    else notify("Sesión cerrada.");
-  });
+    if (error) {
+      showAuthError("No se pudo cerrar sesión: " + error.message);
+    } else {
+      document.body.classList.remove("authenticated", "access-denied-active");
+      loginButton.disabled = false;
+      loginButton.textContent = "Continuar con Discord";
+    }
+  }
+  document.getElementById("logoutButton").addEventListener("click", logout);
+  document.getElementById("deniedLogout").addEventListener("click", logout);
 }
 
 /* Navegación */
