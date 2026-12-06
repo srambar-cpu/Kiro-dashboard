@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -159,7 +158,7 @@
       cursor: pointer;
     }
 
-    /* PORTADA ORIGINAL */
+    /* PORTADA */
 
     .hero {
       min-height: 590px;
@@ -265,6 +264,44 @@
       border-radius: 28px;
       mix-blend-mode: screen;
       mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 100%);
+    }
+
+    /* ESTADÍSTICAS */
+
+    .stats-section {
+      width: 100%;
+      padding: 34px 0;
+      background: #0c1d33;
+      border-top: 1px solid rgba(112, 202, 255, .12);
+      border-bottom: 1px solid rgba(112, 202, 255, .12);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .stat-item {
+      min-width: 0;
+    }
+
+    .stat-number {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(32px, 4vw, 43px);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      margin: 7px 0 0;
+      color: #c3d5e9;
+      font-size: 13px;
+      font-weight: 650;
     }
 
     /* FONDO OSCURO DEL MENÚ */
@@ -430,10 +467,10 @@
 
     .dashboard-icon {
       display: block;
-      width: 19px;
-      height: 19px;
+      width: 23px;
+      height: 23px;
       object-fit: contain;
-      flex: 0 0 19px;
+      flex: 0 0 23px;
     }
 
     .menu-actions {
@@ -561,6 +598,23 @@
         font-size: 11px;
       }
 
+      .stats-section {
+        padding: 27px 0;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 12px;
+      }
+
+      .stat-number {
+        font-size: 35px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+      }
+
       .menu-sheet {
         padding-left: 17px;
         padding-right: 17px;
@@ -602,7 +656,7 @@
     </div>
   </header>
 
-  <!-- PORTADA -->
+  <!-- PORTADA Y ESTADÍSTICAS -->
   <main>
 
     <section class="container hero" id="inicio">
@@ -657,6 +711,33 @@
           alt="Kiro, un neko de cabello blanco plateado, ojos azul hielo y sudadera blanca, saludando con sus auriculares puestos">
       </div>
 
+    </section>
+
+    <!-- ESTADÍSTICAS DE KIRO -->
+    <section class="stats-section" aria-label="Estadísticas de Kiro">
+      <div class="container stats-grid">
+
+        <div class="stat-item">
+          <p class="stat-number">1</p>
+          <p class="stat-label">Servidor</p>
+        </div>
+
+        <div class="stat-item">
+          <p class="stat-number">2</p>
+          <p class="stat-label">Comandos</p>
+        </div>
+
+        <div class="stat-item">
+          <p class="stat-number">0</p>
+          <p class="stat-label">Comandos de roleplay</p>
+        </div>
+
+        <div class="stat-item">
+          <p class="stat-number">0</p>
+          <p class="stat-label">GIFs</p>
+        </div>
+
+      </div>
     </section>
 
   </main>
