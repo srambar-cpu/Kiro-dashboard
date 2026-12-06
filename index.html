@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -291,114 +290,15 @@
       font-weight: 650;
     }
 
-    /* SECCIÓN DE BIENVENIDA */
+    /* IMAGEN DE BIENVENIDA */
 
     .welcome-section {
-      padding: 88px 0 95px;
-      overflow: hidden;
+      padding: 65px 0 80px;
     }
-
-    .section-heading {
-      max-width: 680px;
-      margin: 0 auto 55px;
-      text-align: center;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 10px;
-      font-size: clamp(27px, 4vw, 36px);
-      line-height: 1.2;
-      font-weight: 900;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .welcome-layout {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 35px;
-    }
-
-    .welcome-copy { width: 100%; }
-
-    .feature-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
-      border: 1px solid rgba(112, 212, 255, .18);
-      border-radius: 999px;
-      background: rgba(52, 143, 240, .12);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .welcome-copy h3 {
-      margin: 17px 0 15px;
-      font-size: clamp(23px, 3vw, 29px);
-      line-height: 1.25;
-    }
-
-    .welcome-description {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      max-width: 760px;
-    }
-
-    .kiro-avatar {
-      width: 39px;
-      height: 39px;
-      flex: 0 0 39px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(112, 212, 255, .25);
-      border-radius: 50%;
-      background: #102b48;
-    }
-
-    .kiro-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .welcome-description p {
-      margin: 0;
-      padding: 13px 15px;
-      border: 1px solid rgba(112, 202, 255, .09);
-      border-radius: 5px 15px 15px 15px;
-      background: #12243b;
-      color: #d0deed;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .section-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 22px 0 0 51px;
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 800;
-      transition: gap .2s;
-    }
-
-    .section-link:hover { gap: 14px; }
-
-    /* IMAGEN COMPLETA DEL MENSAJE DE BIENVENIDA */
 
     .welcome-image-container {
       width: 100%;
-      min-width: 0;
+      margin: 0 auto;
     }
 
     .welcome-preview-image {
@@ -685,10 +585,7 @@
       .stat-number { font-size: 35px; }
       .stat-label { font-size: 12px; }
 
-      .welcome-section { padding: 65px 0 70px; }
-      .section-heading { margin-bottom: 38px; }
-      .section-heading p { font-size: 13px; }
-      .welcome-copy h3 { font-size: 24px; }
+      .welcome-section { padding: 40px 0 55px; }
 
       .welcome-preview-image {
         border-radius: 10px;
@@ -798,51 +695,14 @@
       </div>
     </section>
 
-    <!-- SECCIÓN DE BIENVENIDA -->
+    <!-- IMAGEN COMPLETA DE BIENVENIDA -->
     <section class="welcome-section" id="bienvenida">
       <div class="container">
-
-        <div class="section-heading">
-          <h2>Así me veo en tu servidor</h2>
-          <p>
-            Esto es lo que verán tus miembros. Tú lo configuras
-            en el panel y Kiro se encarga del resto.
-          </p>
-        </div>
-
-        <div class="welcome-layout">
-
-          <!-- EXPLICACIÓN -->
-          <div class="welcome-copy">
-            <span class="feature-badge">♡ Bienvenidas</span>
-
-            <h3>Que nadie llegue a un canal vacío</h3>
-
-            <div class="welcome-description">
-              <div class="kiro-avatar">
-                <img src="iconos/Kiro-icon.jpg" alt="Icono de Kiro">
-              </div>
-
-              <p>
-                Saluda a cada persona que entra con su nombre.
-                Puedes personalizar el mensaje y el canal donde
-                Kiro publicará las bienvenidas.
-              </p>
-            </div>
-
-            <a class="section-link" href="dashboard.html">
-              Conoce las bienvenidas →
-            </a>
-          </div>
-
-          <!-- IMAGEN ÚNICA DEL COMENTARIO DE DISCORD -->
-          <div class="welcome-image-container">
-            <img
-              class="welcome-preview-image"
-              src="Kiro-welcome.jpeg"
-              alt="Ejemplo del mensaje de bienvenida de Kiro en Discord">
-          </div>
-
+        <div class="welcome-image-container">
+          <img
+            class="welcome-preview-image"
+            src="iconos/Kiro-welcome.jpeg"
+            alt="Ejemplo completo del mensaje de bienvenida de Kiro en Discord">
         </div>
       </div>
     </section>
