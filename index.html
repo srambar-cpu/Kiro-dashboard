@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#071326">
   <meta name="description" content="Kiro: un neko en tu servidor. Un bot multifunción para Discord.">
   <title>Kiro — Un neko en tu servidor</title>
-
   <style>
     :root {
       color-scheme: dark;
@@ -20,13 +19,9 @@
       --line: rgba(112, 202, 255, .22);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -36,18 +31,10 @@
       line-height: 1.6;
     }
 
-    body.menu-open {
-      overflow: hidden;
-    }
+    body.menu-open { overflow: hidden; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
 
     .container {
       width: min(1120px, calc(100% - 40px));
@@ -98,9 +85,7 @@
       object-fit: contain;
     }
 
-    .brand-mark {
-      color: var(--blue);
-    }
+    .brand-mark { color: var(--blue); }
 
     .nav-links {
       display: flex;
@@ -110,9 +95,7 @@
       font-size: 14px;
     }
 
-    .nav-links a:hover {
-      color: var(--blue);
-    }
+    .nav-links a:hover { color: var(--blue); }
 
     .button {
       min-height: 44px;
@@ -129,9 +112,7 @@
       transition: transform .2s, background .2s;
     }
 
-    .button:hover {
-      transform: translateY(-2px);
-    }
+    .button:hover { transform: translateY(-2px); }
 
     .button-primary {
       background: linear-gradient(110deg, var(--blue), var(--blue-strong));
@@ -210,9 +191,7 @@
       letter-spacing: -4px;
     }
 
-    h1 span {
-      color: var(--blue);
-    }
+    h1 span { color: var(--blue); }
 
     .tagline {
       margin: 12px 0;
@@ -242,9 +221,7 @@
       font-size: 13px;
     }
 
-    .trust span::first-letter {
-      color: var(--blue);
-    }
+    .trust span::first-letter { color: var(--blue); }
 
     .hero-art {
       min-width: 0;
@@ -341,11 +318,17 @@
       font-size: 15px;
     }
 
+    /* AHORA LA EXPLICACIÓN Y EL CHAT VAN UNO DEBAJO DEL OTRO */
+
     .welcome-layout {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      align-items: center;
-      gap: 45px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 35px;
+    }
+
+    .welcome-copy {
+      width: 100%;
     }
 
     .feature-badge {
@@ -371,6 +354,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      max-width: 760px;
     }
 
     .kiro-avatar {
@@ -413,18 +397,17 @@
       transition: gap .2s;
     }
 
-    .section-link:hover {
-      gap: 14px;
-    }
+    .section-link:hover { gap: 14px; }
 
     /* VISTA PREVIA DE DISCORD */
 
     .discord-preview {
+      width: 100%;
       min-width: 0;
-      padding: 19px;
+      padding: 22px;
       border: 1px solid rgba(255, 255, 255, .07);
       border-radius: 19px;
-      background: #252a35;
+      background: #303136;
       box-shadow: 0 18px 45px rgba(0, 0, 0, .2);
     }
 
@@ -436,9 +419,9 @@
     }
 
     .discord-avatar {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -456,35 +439,34 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .discord-author strong {
       color: #70d4ff;
-      font-size: 13px;
+      font-size: 14px;
     }
 
-    /* INSIGNIA DE APLICACIÓN VERIFICADA */
+    /* INSIGNIA APP AL ESTILO DE DISCORD */
 
     .app-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      color: #dce9ff;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #5865f2;
+      color: #fff;
       font-size: 10px;
       font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: .1px;
     }
 
     .app-check {
-      width: 13px;
-      height: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #5865f2;
-      color: white;
-      font-size: 9px;
+      display: inline-block;
+      color: #fff;
+      font-size: 11px;
       font-weight: 900;
       line-height: 1;
     }
@@ -495,21 +477,21 @@
     }
 
     .discord-message-text {
-      margin: 0 0 12px 44px;
+      margin: 0 0 12px 48px;
       color: #e2e5eb;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .discord-embed {
       position: relative;
       display: flex;
       gap: 13px;
-      max-width: 430px;
-      margin-left: 44px;
-      padding: 15px;
+      width: min(100%, 550px);
+      margin-left: 48px;
+      padding: 16px;
       overflow: hidden;
       border-radius: 4px 10px 10px 4px;
-      background: #1c2230;
+      background: #25262b;
     }
 
     .embed-accent {
@@ -527,22 +509,22 @@
     .embed-content h4 {
       margin: 0 0 8px;
       color: #f4f7fc;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .embed-content p {
       margin: 0 0 9px;
       color: #c7d0de;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.6;
     }
 
     .embed-illustration {
-      min-height: 125px;
+      min-height: 145px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 15px;
       margin-top: 13px;
       padding: 15px;
       border: 1px solid rgba(112, 212, 255, .2);
@@ -553,8 +535,8 @@
     }
 
     .embed-kiro-icon {
-      width: 65px;
-      height: 65px;
+      width: 75px;
+      height: 75px;
       object-fit: contain;
       filter: drop-shadow(0 0 13px rgba(112, 212, 255, .35));
     }
@@ -567,12 +549,12 @@
 
     .embed-illustration-text strong {
       color: #eaf8ff;
-      font-size: 15px;
+      font-size: 17px;
     }
 
     .embed-illustration-text span {
       color: #a9c9e3;
-      font-size: 10px;
+      font-size: 11px;
     }
 
     .embed-footer {
@@ -683,9 +665,7 @@
       transition: background .2s;
     }
 
-    .menu-main-links a:hover {
-      background: #292d40;
-    }
+    .menu-main-links a:hover { background: #292d40; }
 
     .menu-label {
       margin: 0 0 9px 5px;
@@ -712,9 +692,7 @@
       font-size: 12px;
     }
 
-    .module-link:hover {
-      background: #292d40;
-    }
+    .module-link:hover { background: #292d40; }
 
     .module-icon {
       width: 34px;
@@ -762,9 +740,7 @@
     /* TABLET */
 
     @media (max-width: 850px) {
-      .nav-links {
-        gap: 15px;
-      }
+      .nav-links { gap: 15px; }
 
       .hero {
         grid-template-columns: 1fr;
@@ -793,46 +769,26 @@
         width: 100%;
         margin: 0;
       }
-
-      .welcome-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .welcome-copy {
-        max-width: 620px;
-        margin: 0 auto;
-      }
-
-      .discord-preview {
-        width: 100%;
-      }
     }
 
     /* MÓVILES */
 
     @media (max-width: 600px) {
-      .container {
-        width: calc(100% - 30px);
-      }
+      .container { width: calc(100% - 30px); }
 
       .nav {
         min-height: 65px;
         gap: 8px;
       }
 
-      .brand {
-        font-size: 20px;
-      }
+      .brand { font-size: 20px; }
 
       .brand-icon {
         width: 36px;
         height: 36px;
       }
 
-      .nav-links {
-        display: none;
-      }
+      .nav-links { display: none; }
 
       .login-button {
         min-height: 39px;
@@ -865,55 +821,34 @@
         letter-spacing: -3px;
       }
 
-      .hero-copy > p {
-        font-size: 15px;
-      }
+      .hero-copy > p { font-size: 15px; }
 
-      .hero-actions {
-        display: grid;
-      }
+      .hero-actions { display: grid; }
 
-      .hero-actions .button {
-        width: 100%;
-      }
+      .hero-actions .button { width: 100%; }
 
       .trust {
         gap: 9px 14px;
         font-size: 11px;
       }
 
-      .stats-section {
-        padding: 27px 0;
-      }
+      .stats-section { padding: 27px 0; }
 
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px 12px;
       }
 
-      .stat-number {
-        font-size: 35px;
-      }
+      .stat-number { font-size: 35px; }
+      .stat-label { font-size: 12px; }
 
-      .stat-label {
-        font-size: 12px;
-      }
+      .welcome-section { padding: 65px 0 70px; }
 
-      .welcome-section {
-        padding: 65px 0 70px;
-      }
+      .section-heading { margin-bottom: 38px; }
 
-      .section-heading {
-        margin-bottom: 38px;
-      }
+      .section-heading p { font-size: 13px; }
 
-      .section-heading p {
-        font-size: 13px;
-      }
-
-      .welcome-copy h3 {
-        font-size: 24px;
-      }
+      .welcome-copy h3 { font-size: 24px; }
 
       .discord-preview {
         padding: 13px;
@@ -921,26 +856,21 @@
       }
 
       .discord-embed {
+        width: 100%;
         margin-left: 0;
         padding: 12px;
       }
 
-      .discord-message-text {
-        margin-left: 0;
-      }
+      .discord-message-text { margin-left: 0; }
 
-      .embed-illustration {
-        min-height: 105px;
-      }
+      .embed-illustration { min-height: 105px; }
 
       .embed-kiro-icon {
         width: 53px;
         height: 53px;
       }
 
-      .embed-illustration-text strong {
-        font-size: 13px;
-      }
+      .embed-illustration-text strong { font-size: 13px; }
 
       .menu-sheet {
         padding-left: 17px;
@@ -955,10 +885,9 @@
   <!-- BARRA SUPERIOR -->
   <header class="header">
     <div class="container nav">
-
       <a class="brand" href="#inicio" aria-label="Kiro, inicio">
         <span class="brand-icon">
-          <img src="iconos/Kiro-icon.png" alt="">
+          <img src="iconos/Kiro-icon.jpg" alt="">
         </span>
         Kiro
         <span class="brand-mark">✦</span>
@@ -973,15 +902,10 @@
         Iniciar sesión
       </a>
 
-      <button
-        class="menu-button"
-        id="menuButton"
-        type="button"
-        aria-label="Abrir menú"
-        aria-expanded="false">
+      <button class="menu-button" id="menuButton" type="button"
+        aria-label="Abrir menú" aria-expanded="false">
         ☰
       </button>
-
     </div>
   </header>
 
@@ -989,18 +913,12 @@
 
     <!-- PORTADA -->
     <section class="container hero" id="inicio">
-
       <div class="hero-copy">
-
-        <div class="eyebrow">
-          Tu compañero para Discord
-        </div>
+        <div class="eyebrow">Tu compañero para Discord</div>
 
         <h1>Kiro<span>✦</span></h1>
 
-        <div class="tagline">
-          Un neko en tu servidor.
-        </div>
+        <div class="tagline">Un neko en tu servidor.</div>
 
         <p>
           Tu comunidad merece algo más que un bot.
@@ -1009,21 +927,15 @@
         </p>
 
         <div class="hero-actions">
-
-          <a
-            class="button button-primary"
+          <a class="button button-primary"
             href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663"
-            target="_blank"
-            rel="noopener">
+            target="_blank" rel="noopener">
             Añadir Kiro a Discord →
           </a>
 
-          <a
-            class="button button-secondary"
-            href="dashboard.html">
+          <a class="button button-secondary" href="dashboard.html">
             Entrar al Dashboard
           </a>
-
         </div>
 
         <div class="trust">
@@ -1031,21 +943,17 @@
           <span>◇ Herramientas para tu comunidad</span>
           <span>♡ Hecho para Discord</span>
         </div>
-
       </div>
 
       <div class="hero-art">
-        <img
-          src="kiro-hero.jpg"
+        <img src="kiro-hero.jpg"
           alt="Kiro, un neko de cabello blanco plateado, ojos azul hielo y sudadera blanca, saludando con sus auriculares puestos">
       </div>
-
     </section>
 
     <!-- ESTADÍSTICAS -->
     <section class="stats-section" aria-label="Estadísticas de Kiro">
       <div class="container stats-grid">
-
         <div class="stat-item">
           <p class="stat-number">1</p>
           <p class="stat-label">Servidor</p>
@@ -1065,13 +973,11 @@
           <p class="stat-number">0</p>
           <p class="stat-label">GIFs</p>
         </div>
-
       </div>
     </section>
 
     <!-- SECCIÓN DE BIENVENIDA -->
     <section class="welcome-section" id="bienvenida">
-
       <div class="container">
 
         <div class="section-heading">
@@ -1086,17 +992,13 @@
 
           <!-- EXPLICACIÓN -->
           <div class="welcome-copy">
-
-            <span class="feature-badge">
-              ♡ Bienvenidas
-            </span>
+            <span class="feature-badge">♡ Bienvenidas</span>
 
             <h3>Que nadie llegue a un canal vacío</h3>
 
             <div class="welcome-description">
-
               <div class="kiro-avatar">
-                <img src="iconos/Kiro-icon.png" alt="Icono de Kiro">
+                <img src="iconos/Kiro-icon.jpg" alt="Icono de Kiro">
               </div>
 
               <p>
@@ -1104,35 +1006,33 @@
                 Puedes personalizar el mensaje y el canal donde
                 Kiro publicará las bienvenidas.
               </p>
-
             </div>
 
             <a class="section-link" href="dashboard.html">
               Conoce las bienvenidas →
             </a>
-
           </div>
 
-          <!-- VISTA PREVIA DEL MENSAJE -->
+          <!-- VISTA PREVIA DEL MENSAJE DE DISCORD -->
           <div class="discord-preview">
 
             <div class="discord-message-header">
-
               <div class="discord-avatar">
-                <img src="iconos/Kiro-icon.png" alt="">
+                <img src="iconos/Kiro-icon.jpg" alt="">
               </div>
 
               <div>
                 <div class="discord-author">
                   <strong>Kiro</strong>
+
                   <span class="app-tag">
                     <span class="app-check">✓</span>
                     APP
                   </span>
+
                   <span class="discord-time">Hoy a las 20:42</span>
                 </div>
               </div>
-
             </div>
 
             <p class="discord-message-text">
@@ -1140,11 +1040,9 @@
             </p>
 
             <div class="discord-embed">
-
               <div class="embed-accent"></div>
 
               <div class="embed-content">
-
                 <h4>¡Te damos la bienvenida a tu servidor!</h4>
 
                 <p>
@@ -1152,38 +1050,28 @@
                   conoce a la comunidad y diviértete.
                 </p>
 
-                <p>
-                  ¡Ya eres parte de esta familia!
-                </p>
+                <p>¡Ya eres parte de esta familia!</p>
 
                 <div class="embed-illustration">
-
-                  <img
-                    class="embed-kiro-icon"
-                    src="iconos/Kiro-icon.png"
+                  <img class="embed-kiro-icon"
+                    src="iconos/Kiro-icon.jpg"
                     alt="Icono de Kiro">
 
                   <div class="embed-illustration-text">
                     <strong>¡Bienvenido!</strong>
                     <span>Un nuevo miembro se une a la aventura.</span>
                   </div>
-
                 </div>
 
                 <div class="embed-footer">
                   ✦ Kiro • Un neko en tu servidor.
                 </div>
-
               </div>
-
             </div>
 
           </div>
-
         </div>
-
       </div>
-
     </section>
 
   </main>
@@ -1192,12 +1080,8 @@
   <div class="menu-overlay" id="menuOverlay"></div>
 
   <!-- MENÚ DESPLEGABLE -->
-  <aside
-    class="menu-sheet"
-    id="menuSheet"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menú de Kiro">
+  <aside class="menu-sheet" id="menuSheet"
+    role="dialog" aria-modal="true" aria-label="Menú de Kiro">
 
     <div class="sheet-handle"></div>
 
@@ -1207,11 +1091,8 @@
         <p>Todo Kiro, a un toque.</p>
       </div>
 
-      <button
-        class="close-menu"
-        id="closeMenu"
-        type="button"
-        aria-label="Cerrar menú">
+      <button class="close-menu" id="closeMenu"
+        type="button" aria-label="Cerrar menú">
         ×
       </button>
     </div>
@@ -1226,7 +1107,6 @@
     <p class="menu-label">Módulos</p>
 
     <div class="menu-modules">
-
       <a class="module-link" href="#moderacion">
         <span class="module-icon">
           <img src="iconos/moderacion.png" alt="">
@@ -1268,35 +1148,21 @@
         </span>
         Diversión
       </a>
-
     </div>
 
     <div class="menu-actions">
-
-      <a
-        class="button button-primary"
+      <a class="button button-primary"
         href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663"
-        target="_blank"
-        rel="noopener">
-        <img
-          class="discord-icon"
-          src="iconos/discord.png"
-          alt="">
+        target="_blank" rel="noopener">
+        <img class="discord-icon" src="iconos/discord.png" alt="">
         Añadir a Discord
       </a>
 
-      <a
-        class="button button-secondary"
-        href="dashboard.html">
-        <img
-          class="dashboard-icon"
-          src="iconos/dashboard.png"
-          alt="">
+      <a class="button button-secondary" href="dashboard.html">
+        <img class="dashboard-icon" src="iconos/dashboard.png" alt="">
         Abrir el Dashboard
       </a>
-
     </div>
-
   </aside>
 
   <!-- FUNCIONAMIENTO DEL MENÚ -->
