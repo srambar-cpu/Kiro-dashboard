@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -318,8 +319,6 @@
       font-size: 15px;
     }
 
-    /* AHORA LA EXPLICACIÓN Y EL CHAT VAN UNO DEBAJO DEL OTRO */
-
     .welcome-layout {
       display: flex;
       flex-direction: column;
@@ -447,8 +446,6 @@
       font-size: 14px;
     }
 
-    /* INSIGNIA APP AL ESTILO DE DISCORD */
-
     .app-tag {
       display: inline-flex;
       align-items: center;
@@ -519,42 +516,15 @@
       line-height: 1.6;
     }
 
-    .embed-illustration {
-      min-height: 145px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
+    /* IMAGEN REAL DEL MENSAJE DE BIENVENIDA */
+
+    .welcome-image {
+      display: block;
+      width: 100%;
+      height: auto;
       margin-top: 13px;
-      padding: 15px;
-      border: 1px solid rgba(112, 212, 255, .2);
       border-radius: 9px;
-      background:
-        radial-gradient(circle at 75% 25%, rgba(112, 212, 255, .24), transparent 35%),
-        linear-gradient(135deg, #173b60, #10233d 65%, #1c3150);
-    }
-
-    .embed-kiro-icon {
-      width: 75px;
-      height: 75px;
       object-fit: contain;
-      filter: drop-shadow(0 0 13px rgba(112, 212, 255, .35));
-    }
-
-    .embed-illustration-text {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .embed-illustration-text strong {
-      color: #eaf8ff;
-      font-size: 17px;
-    }
-
-    .embed-illustration-text span {
-      color: #a9c9e3;
-      font-size: 11px;
     }
 
     .embed-footer {
@@ -863,15 +833,6 @@
 
       .discord-message-text { margin-left: 0; }
 
-      .embed-illustration { min-height: 105px; }
-
-      .embed-kiro-icon {
-        width: 53px;
-        height: 53px;
-      }
-
-      .embed-illustration-text strong { font-size: 13px; }
-
       .menu-sheet {
         padding-left: 17px;
         padding-right: 17px;
@@ -1052,16 +1013,10 @@
 
                 <p>¡Ya eres parte de esta familia!</p>
 
-                <div class="embed-illustration">
-                  <img class="embed-kiro-icon"
-                    src="iconos/Kiro-icon.jpg"
-                    alt="Icono de Kiro">
-
-                  <div class="embed-illustration-text">
-                    <strong>¡Bienvenido!</strong>
-                    <span>Un nuevo miembro se une a la aventura.</span>
-                  </div>
-                </div>
+                <img
+                  class="welcome-image"
+                  src="iconos/Kiro-welcome.jpeg"
+                  alt="Kiro dando la bienvenida a un nuevo miembro en la playa">
 
                 <div class="embed-footer">
                   ✦ Kiro • Un neko en tu servidor.
