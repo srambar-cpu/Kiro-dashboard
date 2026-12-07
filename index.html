@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -392,8 +393,6 @@
 
     .section-link:hover { gap: 14px; }
 
-    /* IMAGEN COMPLETA DE BIENVENIDA */
-
     .welcome-image-container {
       width: 100%;
       margin: 0 auto;
@@ -404,6 +403,82 @@
       width: 100%;
       height: auto;
       border-radius: 14px;
+    }
+
+    /* SECCIÓN: TODO LO QUE KI​​RO PUEDE HACER */
+
+    .features-section {
+      padding: 75px 0 90px;
+      background: #0b192d;
+      border-top: 1px solid rgba(112, 202, 255, .10);
+    }
+
+    .features-heading {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .features-heading h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .features-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+
+    .feature-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 25px 18px 27px;
+      border-bottom: 1px solid rgba(112, 202, 255, .10);
+      transition: background .2s, transform .2s;
+    }
+
+    .feature-card:hover {
+      background: rgba(112, 212, 255, .035);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 17px;
+      border: 1px solid rgba(112, 212, 255, .14);
+      border-radius: 12px;
+      background: #102b48;
+      color: var(--blue);
+      font-size: 21px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 850;
+    }
+
+    .feature-card p {
+      max-width: 430px;
+      margin: 0;
+      color: #aebed2;
+      font-size: 13px;
+      line-height: 1.65;
     }
 
     /* FONDO OSCURO DEL MENÚ */
@@ -692,10 +767,39 @@
         border-radius: 10px;
       }
 
+      .features-section { padding: 60px 0 70px; }
+      .features-heading { margin-bottom: 28px; }
+      .features-heading p { font-size: 13px; }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+      }
+
+      .feature-card {
+        padding: 19px 9px 22px;
+      }
+
+      .feature-icon {
+        width: 39px;
+        height: 39px;
+        margin-bottom: 13px;
+        font-size: 19px;
+      }
+
+      .feature-card h3 { font-size: 14px; }
+      .feature-card p { font-size: 11px; }
+
       .menu-sheet {
         padding-left: 17px;
         padding-right: 17px;
       }
+    }
+
+    @media (max-width: 360px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card { padding: 20px 12px; }
+      .feature-card p { font-size: 12px; }
     }
   </style>
 </head>
@@ -800,7 +904,6 @@
     <section class="welcome-section" id="bienvenida">
       <div class="container">
 
-        <!-- TEXTO RESTAURADO -->
         <div class="section-heading">
           <h2>Así me veo en tu servidor</h2>
           <p>
@@ -811,7 +914,6 @@
 
         <div class="welcome-layout">
 
-          <!-- EXPLICACIÓN DE BIENVENIDA -->
           <div class="welcome-copy">
             <span class="feature-badge">♡ Bienvenidas</span>
 
@@ -834,13 +936,100 @@
             </a>
           </div>
 
-          <!-- IMAGEN COMPLETA DEL MENSAJE DE BIENVENIDA -->
           <div class="welcome-image-container">
             <img
               class="welcome-preview-image"
               src="iconos/Kiro-welcome.jpeg"
               alt="Ejemplo completo del mensaje de bienvenida de Kiro en Discord">
           </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TODO LO QUE KIRO PUEDE HACER -->
+    <section class="features-section" id="funciones">
+      <div class="container">
+
+        <div class="features-heading">
+          <h2>Todo lo que Kiro puede hacer</h2>
+          <p>
+            Herramientas para darle vida, organización y seguridad
+            a tu comunidad de Discord.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- ALERTAS SOCIALES -->
+          <article class="feature-card" id="alertas-sociales">
+            <div class="feature-icon" aria-hidden="true">♧</div>
+            <h3>Alertas sociales</h3>
+            <p>
+              Directos y publicaciones de YouTube, Twitch, Kick,
+              TikTok y más.
+            </p>
+          </article>
+
+          <!-- COMUNIDAD -->
+          <article class="feature-card" id="comunidad">
+            <div class="feature-icon" aria-hidden="true">♡</div>
+            <h3>Comunidad</h3>
+            <p>
+              Bienvenidas, despedidas, boosts y cumpleaños,
+              con tu texto y tu imagen.
+            </p>
+          </article>
+
+          <!-- MODERACIÓN -->
+          <article class="feature-card" id="moderacion">
+            <div class="feature-icon" aria-hidden="true">♢</div>
+            <h3>Moderación</h3>
+            <p>
+              Anti-invitaciones, canal trampa, registros y comandos
+              para sancionar.
+            </p>
+          </article>
+
+          <!-- AUTOMATIZACIÓN -->
+          <article class="feature-card" id="automatizacion">
+            <div class="feature-icon" aria-hidden="true">ϟ</div>
+            <h3>Automatización</h3>
+            <p>
+              Respuestas, reacciones y mensajes que Kiro publica
+              automáticamente cuando corresponde.
+            </p>
+          </article>
+
+          <!-- ECONOMÍA -->
+          <article class="feature-card" id="economia">
+            <div class="feature-icon" aria-hidden="true">◎</div>
+            <h3>Economía</h3>
+            <p>
+              Monedas, niveles, tienda del servidor, mascotas
+              y otras actividades.
+            </p>
+          </article>
+
+          <!-- UTILIDADES -->
+          <article class="feature-card" id="utilidades">
+            <div class="feature-icon" aria-hidden="true">⌕</div>
+            <h3>Utilidades</h3>
+            <p>
+              Roles automáticos, sugerencias, etiquetas
+              y comandos personalizados.
+            </p>
+          </article>
+
+          <!-- DIVERSIÓN -->
+          <article class="feature-card" id="diversion">
+            <div class="feature-icon" aria-hidden="true">✧</div>
+            <h3>Diversión</h3>
+            <p>
+              Juegos, encuestas y actividades para que los miembros
+              puedan divertirse e interactuar.
+            </p>
+          </article>
 
         </div>
       </div>
@@ -870,9 +1059,9 @@
     </div>
 
     <nav class="menu-main-links" aria-label="Secciones de Kiro">
-      <a href="#comandos">Comandos</a>
-      <a href="#bienvenida">Módulos</a>
-      <a href="#guias">Guías</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#bienvenida">Bienvenidas</a>
+      <a href="#funciones">Todas las funciones</a>
       <a href="#comunidad">Comunidad</a>
     </nav>
 
@@ -886,25 +1075,21 @@
         Moderación
       </a>
 
-      <a class="module-link" href="#seguridad">
-        <span class="module-icon">
-          <img src="iconos/seguridad.png" alt="">
-        </span>
-        Seguridad
+      <a class="module-link" href="#alertas-sociales">
+        <span class="module-icon">♧</span>
+        Alertas sociales
       </a>
 
       <a class="module-link" href="#bienvenida">
         <span class="module-icon">
           <img src="iconos/bienvenida.png" alt="">
         </span>
-        Bienvenida
+        Bienvenidas
       </a>
 
-      <a class="module-link" href="#tickets">
-        <span class="module-icon">
-          <img src="iconos/tickets.png" alt="">
-        </span>
-        Tickets
+      <a class="module-link" href="#automatizacion">
+        <span class="module-icon">ϟ</span>
+        Automatización
       </a>
 
       <a class="module-link" href="#economia">
@@ -914,11 +1099,21 @@
         Economía
       </a>
 
+      <a class="module-link" href="#utilidades">
+        <span class="module-icon">⌕</span>
+        Utilidades
+      </a>
+
       <a class="module-link" href="#diversion">
         <span class="module-icon">
           <img src="iconos/diversion.png" alt="">
         </span>
         Diversión
+      </a>
+
+      <a class="module-link" href="#comunidad">
+        <span class="module-icon">♡</span>
+        Comunidad
       </a>
     </div>
 
