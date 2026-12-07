@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="Descubre los comandos disponibles de Kiro para Discord.">
+<title>Comandos — Kiro</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#071326;
+  --panel:#0d2039;
+  --panel-light:#112b4a;
+  --blue:#70d4ff;
+  --blue-strong:#348ff0;
+  --white:#f4f9ff;
+  --muted:#afc2d9;
+  --line:rgba(112,202,255,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.container{width:min(1050px,calc(100% - 36px));margin:auto}
+.header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(5,16,32,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+}
+.nav{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:12px}
+.brand span{color:var(--blue)}
+.back{
+  padding:9px 15px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#0c2038;
+  color:var(--white);
+  font-size:13px;
+  font-weight:750;
+}
+.hero{
+  padding:75px 0 48px;
+  text-align:center;
+}
+.eyebrow{
+  display:inline-block;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#0c2340;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+}
+.hero h1{
+  margin:18px 0 10px;
+  font-size:clamp(35px,7vw,57px);
+  line-height:1.1;
+  letter-spacing:-1.8px;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  max-width:570px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:15px;
+}
+.intro{
+  max-width:600px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:27px auto 0;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+  text-align:left;
+}
+.intro img{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.intro p{font-size:13px}
+.commands-section{padding:20px 0 85px}
+.toolbar{
+  display:grid;
+  grid-template-columns:1fr 190px;
+  gap:10px;
+  margin-bottom:23px;
+}
+.search-box,.category{
+  width:100%;
+  min-height:48px;
+  padding:0 15px;
+  border:1px solid #38516e;
+  border-radius:12px;
+  outline:none;
+  background:#0c1d33;
+  color:var(--white);
+}
+.search-box:focus,.category:focus{border-color:var(--blue)}
+.search-box::placeholder{color:#879db5}
+.results-label{
+  margin:0 0 13px;
+  color:var(--muted);
+  font-size:13px;
+}
+.command-list{display:grid;gap:12px}
+.command-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:17px;
+  border:1px solid rgba(112,202,255,.12);
+  border-radius:15px;
+  background:var(--panel);
+  transition:border .2s,transform .2s,background .2s;
+}
+.command-card:hover{
+  border-color:rgba(112,212,255,.4);
+  background:var(--panel-light);
+  transform:translateY(-2px);
+}
+.command-symbol{
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#103454;
+  color:var(--blue);
+  font-size:23px;
+  font-weight:900;
+}
+.command-info{flex:1;min-width:0}
+.command-name{
+  margin:0;
+  font-size:15px;
+  font-weight:850;
+}
+.command-name code{color:var(--blue);font-family:monospace}
+.command-description{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.command-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:9px;
+}
+.tag{
+  padding:3px 8px;
+  border-radius:999px;
+  background:#173653;
+  color:#a8dcff;
+  font-size:10px;
+  font-weight:800;
+}
+.copy-button{
+  min-height:35px;
+  padding:7px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#102b48;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+}
+.copy-button:active{transform:scale(.96)}
+.empty{
+  display:none;
+  padding:35px 15px;
+  border:1px dashed #38516e;
+  border-radius:14px;
+  color:var(--muted);
+  text-align:center;
+}
+.notice{
+  margin-top:24px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#0c1d33;
+  color:var(--muted);
+  font-size:12px;
+}
+.notice strong{color:var(--blue)}
+.footer{
+  padding:28px 0;
+  border-top:1px solid var(--line);
+  background:#091a30;
+}
+.footer-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer a{color:var(--blue)}
+@media(max-width:600px){
+  .hero{padding:55px 0 35px}
+  .hero p{font-size:13px}
+  .toolbar{grid-template-columns:1fr}
+  .command-card{gap:10px;padding:13px}
+  .command-symbol{width:38px;height:38px;flex-basis:38px}
+  .command-name{font-size:13px}
+  .command-description{font-size:11px}
+  .copy-button{padding:7px 9px;font-size:10px}
+  .footer-content{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="iconos/Kiro-icon.jpg" alt="Kiro">
+      Kiro <span>✦</span>
+    </a>
+    <a class="back" href="index.html">← Volver al inicio</a>
+  </div>
+</header>
+
+<main>
+  <section class="container hero">
+    <span class="eyebrow">✦ Comandos de Kiro</span>
+    <h1>¿Qué puedo <span>hacer</span>?</h1>
+    <p>
+      Explora los comandos disponibles de Kiro.
+      Aquí encontrarás sus nombres y una breve explicación
+      de lo que hace cada uno.
+    </p>
+
+    <div class="intro">
+      <img src="iconos/Kiro-icon.jpg" alt="Kiro">
+      <p>
+        ¡Hola! Estos son mis comandos actuales.
+        Mi lista irá creciendo conforme vaya aprendiendo
+        nuevas formas de ayudar a tu servidor.
+      </p>
+    </div>
+  </section>
+
+  <section class="container commands-section">
+    <div class="toolbar">
+      <input
+        class="search-box"
+        id="searchInput"
+        type="search"
+        placeholder="⌕ Buscar un comando..."
+        aria-label="Buscar comandos">
+
+      <select class="category" id="categoryFilter" aria-label="Filtrar por categoría">
+        <option value="all">Todas las categorías</option>
+        <option value="ayuda">Ayuda</option>
+        <option value="clasificacion">Clasificación</option>
+      </select>
+    </div>
+
+    <p class="results-label" id="resultsLabel">2 comandos disponibles</p>
+
+    <div class="command-list" id="commandList">
+
+      <article class="command-card"
+        data-name="help ayuda informacion"
+        data-category="ayuda">
+        <div class="command-symbol">/</div>
+        <div class="command-info">
+          <h2 class="command-name"><code>!help</code></h2>
+          <p class="command-description">
+            Muestra el menú de ayuda de Kiro.
+          </p>
+          <div class="command-meta">
+            <span class="tag">Ayuda</span>
+            <span class="tag">!help</span>
+            <span class="tag">/help</span>
+          </div>
+        </div>
+        <button class="copy-button" data-copy="!help" type="button">Copiar</button>
+      </article>
+
+      <article class="command-card"
+        data-name="globaltop top ranking clasificacion global"
+        data-category="clasificacion">
+        <div class="command-symbol">♛</div>
+        <div class="command-info">
+          <h2 class="command-name"><code>!globaltop</code></h2>
+          <p class="command-description">
+            Consulta la clasificación global de usuarios.
+          </p>
+          <div class="command-meta">
+            <span class="tag">Clasificación</span>
+            <span class="tag">!globaltop</span>
+            <span class="tag">/top_global</span>
+          </div>
+        </div>
+        <button class="copy-button" data-copy="!globaltop" type="button">Copiar</button>
+      </article>
+
+    </div>
+
+    <div class="empty" id="emptyMessage">
+      No encontramos comandos que coincidan con tu búsqueda.
+    </div>
+
+    <div class="notice">
+      <strong>Nota:</strong> Kiro continúa en desarrollo.
+      Algunos módulos y comandos todavía no están disponibles.
+      Esta página se actualizará a medida que se incorporen nuevas funciones.
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <span>© 2026 Kiro. Un neko en tu servidor.</span>
+    <a href="index.html">Volver a Kiro ✦</a>
+  </div>
+</footer>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const cards=[...document.querySelectorAll(".command-card")];
+const resultsLabel=document.getElementById("resultsLabel");
+const emptyMessage=document.getElementById("emptyMessage");
+
+function filterCommands(){
+  const query=searchInput.value.trim().toLowerCase();
+  const category=categoryFilter.value;
+  let visible=0;
+
+  cards.forEach(card=>{
+    const name=card.dataset.name.toLowerCase();
+    const cardCategory=card.dataset.category;
+    const matchesText=name.includes(query);
+    const matchesCategory=category==="all"||category===cardCategory;
+    const show=matchesText&&matchesCategory;
+
+    card.style.display=show?"flex":"none";
+    if(show)visible++;
+  });
+
+  resultsLabel.textContent=visible+
+    (visible===1?" comando disponible":" comandos disponibles");
+  emptyMessage.style.display=visible===0?"block":"none";
+}
+
+searchInput.addEventListener("input",filterCommands);
+categoryFilter.addEventListener("change",filterCommands);
+
+document.querySelectorAll(".copy-button").forEach(button=>{
+  button.addEventListener("click",async()=>{
+    const original=button.textContent;
+    try{
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent="¡Copiado!";
+    }catch(error){
+      button.textContent="No disponible";
+    }
+    setTimeout(()=>button.textContent=original,1500);
+  });
+});
+</script>
+
+</body>
+</html>
