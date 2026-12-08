@@ -810,6 +810,8 @@
       font-weight: 950;
     }
 
+    /* MENSAJE CON APARIENCIA DE DISCORD */
+
     .invite-message {
       display: flex;
       align-items: flex-start;
@@ -889,6 +891,8 @@
       min-height: 46px;
     }
 
+    /* ICONOS DE LOS BOTONES DE INVITACIÓN */
+
     .invite-actions .discord-icon,
     .invite-actions .dashboard-icon {
       display: block;
@@ -898,131 +902,43 @@
       object-fit: contain;
     }
 
-    /* FOOTER DE KIRO */
+    /* PIE DE PÁGINA */
 
-    .footer {
-      padding: 58px 0 24px;
+    .footer-links-section {
+      padding: 45px 0 55px;
       background: #0d2039;
-      border-top: 1px solid rgba(112, 202, 255, .12);
+      border-top: 1px solid rgba(112, 202, 255, .10);
     }
 
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.3fr 2fr;
-      gap: 55px;
-      padding-bottom: 48px;
-    }
-
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 17px;
-      font-size: 21px;
-      font-weight: 900;
-    }
-
-    .footer-brand-icon {
-      width: 39px;
-      height: 39px;
-      overflow: hidden;
-      border: 1px solid rgba(112, 212, 255, .25);
-      border-radius: 50%;
-      background: #102b48;
-    }
-
-    .footer-brand-icon img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .footer-description {
-      max-width: 330px;
-      margin: 0 0 20px;
-      color: #aebed2;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .footer-brand-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-invite-button {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 12px;
-    }
-
-    .footer-support-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #c6d6e8;
-      font-size: 12px;
-      font-weight: 750;
-      transition: color .2s;
-    }
-
-    .footer-support-link:hover,
-    .footer-column a:hover {
-      color: var(--blue);
-    }
-
-    .footer-columns {
+    .footer-links-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 25px;
+      gap: 35px;
     }
 
     .footer-column h3 {
-      margin: 4px 0 15px;
+      margin: 0 0 17px;
       color: var(--white);
       font-size: 14px;
-      font-weight: 900;
+      font-weight: 850;
+    }
+
+    .footer-column nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
     }
 
     .footer-column a {
-      display: block;
-      width: fit-content;
-      margin: 0 0 10px;
       color: #aebed2;
       font-size: 13px;
-      transition: color .2s;
+      transition: color .2s, transform .2s;
     }
 
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(112, 202, 255, .12);
-    }
-
-    .footer-language {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #d4e0ee;
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .footer-language-icon {
-      font-size: 17px;
-    }
-
-    .footer-copyright {
-      margin: 0;
-      color: #849bb5;
-      font-size: 12px;
-      text-align: right;
+    .footer-column a:hover {
+      color: var(--blue);
+      transform: translateX(3px);
     }
 
     /* FONDO OSCURO DEL MENÚ */
@@ -1233,11 +1149,8 @@
         margin: 0;
       }
 
-      .invite-layout { gap: 28px; }
-
-      .footer-top {
-        grid-template-columns: 1fr;
-        gap: 38px;
+      .invite-layout {
+        gap: 28px;
       }
     }
 
@@ -1380,6 +1293,8 @@
 
       .start-card p { margin-bottom: 15px; }
 
+      /* INVITACIÓN EN MÓVILES */
+
       .invite-section { padding: 55px 0 65px; }
 
       .invite-layout {
@@ -1415,33 +1330,27 @@
         gap: 10px;
       }
 
-      .invite-actions .button { width: 100%; }
-
-      /* FOOTER EN MÓVILES */
-
-      .footer { padding: 43px 0 20px; }
-
-      .footer-top {
-        gap: 35px;
-        padding-bottom: 34px;
+      .invite-actions .button {
+        width: 100%;
       }
 
-      .footer-columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px 20px;
+      /* PIE DE PÁGINA EN MÓVILES */
+
+      .footer-links-section {
+        padding: 35px 0 40px;
       }
 
-      .footer-column h3 { margin-bottom: 12px; }
+      .footer-links-grid {
+        gap: 22px 15px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 12px;
+        font-size: 13px;
+      }
+
+      .footer-column nav { gap: 8px; }
       .footer-column a { font-size: 12px; }
-
-      .footer-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        padding-top: 20px;
-      }
-
-      .footer-copyright { text-align: left; }
 
       .menu-sheet {
         padding-left: 17px;
@@ -1454,7 +1363,9 @@
       .feature-card { padding: 20px 12px; }
       .feature-card p { font-size: 12px; }
 
-      .footer-columns { grid-template-columns: 1fr 1fr; }
+      .footer-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -1877,93 +1788,43 @@
       </div>
     </section>
 
-  </main>
+    <!-- PIE DE PÁGINA: ENLACES -->
+    <footer class="footer-links-section">
+      <div class="container footer-links-grid">
 
-  <!-- FOOTER DE KIRO -->
-  <footer class="footer">
-    <div class="container">
-
-      <div class="footer-top">
-
-        <!-- PRESENTACIÓN DE KIRO -->
-        <div class="footer-about">
-
-          <a class="footer-brand" href="#inicio">
-            <span class="footer-brand-icon">
-              <img src="iconos/Kiro-icon.jpg" alt="">
-            </span>
-            Kiro
-          </a>
-
-          <p class="footer-description">
-            Un neko que cuida tu servidor de Discord:
-            bienvenidas, alertas, economía y mucho cariño.
-          </p>
-
-          <div class="footer-brand-actions">
-
-            <a class="button button-primary footer-invite-button"
-              href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663"
-              target="_blank" rel="noopener">
-              <img class="discord-icon" src="iconos/discord.png" alt="">
-              Añadir a Discord
-            </a>
-
-            <a class="footer-support-link"
-              href="https://discord.com"
-              target="_blank" rel="noopener">
-              ◉ Soporte
-            </a>
-
-          </div>
-        </div>
-
-        <!-- COLUMNAS DE ENLACES -->
-        <div class="footer-columns">
-
-          <div class="footer-column">
-            <h3>Recursos</h3>
+        <div class="footer-column">
+          <h3>Recursos</h3>
+          <nav aria-label="Recursos">
             <a href="guias.html">Guías</a>
             <a href="estado.html">Estado</a>
             <a href="galeria.html">Galería</a>
-          </div>
+          </nav>
+        </div>
 
-          <div class="footer-column">
-            <h3>Kiro</h3>
+        <div class="footer-column">
+          <h3>Kiro</h3>
+          <nav aria-label="Kiro">
             <a href="https://discord.com" target="_blank" rel="noopener">Servidor de soporte</a>
             <a href="sugerencias.html">Sugerencias</a>
             <a href="reportes.html">Reportes</a>
             <a href="babel.html">Babel</a>
             <a href="partners.html">Partners</a>
-          </div>
+          </nav>
+        </div>
 
-          <div class="footer-column">
-            <h3>Legal</h3>
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <nav aria-label="Legal">
             <a href="terminos.html">Términos</a>
             <a href="privacidad.html">Privacidad</a>
             <a href="reembolso.html">Reembolso</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- PARTE INFERIOR -->
-      <div class="footer-bottom">
-
-        <div class="footer-language">
-          <span class="footer-language-icon">🇨🇴</span>
-          Español
-          <span aria-hidden="true">⌃</span>
+          </nav>
         </div>
 
-        <p class="footer-copyright">
-          © 2026 Kiro. Todos los derechos reservados.
-        </p>
-
       </div>
+    </footer>
 
-    </div>
-  </footer>
+  </main>
 
   <!-- FONDO OSCURO -->
   <div class="menu-overlay" id="menuOverlay"></div>
