@@ -458,11 +458,11 @@
       display: grid;
       place-items: center;
       margin-bottom: 17px;
-      padding: 0px;
+      padding: 0;
       border: none;
-      border-radius: 0px;
+      border-radius: 0;
       background: transparent;
-      overflow: visble;
+      overflow: visible;
     }
 
     .feature-icon img {
@@ -485,6 +485,31 @@
       color: #aebed2;
       font-size: 13px;
       line-height: 1.65;
+    }
+
+    /* BOTÓN DE TODOS LOS COMANDOS */
+
+    .features-action {
+      display: flex;
+      justify-content: center;
+      margin-top: 35px;
+    }
+
+    .features-commands-button {
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid rgba(112, 202, 255, .08);
+      border-radius: 999px;
+      background: #142b45;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .2s, transform .2s;
+    }
+
+    .features-commands-button:hover {
+      background: #1b3858;
+      transform: translateY(-2px);
     }
 
     /* FONDO OSCURO DEL MENÚ */
@@ -791,11 +816,19 @@
         width: 39px;
         height: 39px;
         margin-bottom: 13px;
-        padding: 0px;
+        padding: 0;
       }
 
       .feature-card h3 { font-size: 14px; }
       .feature-card p { font-size: 11px; }
+
+      .features-action { margin-top: 27px; }
+
+      .features-commands-button {
+        min-height: 42px;
+        padding: 9px 19px;
+        font-size: 12px;
+      }
 
       .menu-sheet {
         padding-left: 17px;
@@ -1053,6 +1086,14 @@
           </article>
 
         </div>
+
+        <!-- BOTÓN DENTRO DE LA MISMA SECCIÓN -->
+        <div class="features-action">
+          <a class="features-commands-button" href="comandos.html">
+            Ver todos los comandos →
+          </a>
+        </div>
+
       </div>
     </section>
 
