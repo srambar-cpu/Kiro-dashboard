@@ -291,7 +291,7 @@
       font-weight: 650;
     }
 
-    /* BIENVENIDA */
+    /* BIENVENIDA Y GLOBAL TOP */
 
     .welcome-section { padding: 65px 0 80px; }
 
@@ -401,6 +401,44 @@
       width: 100%;
       height: auto;
       border-radius: 14px;
+    }
+
+    /* SEPARACIÓN ENTRE BIENVENIDAS Y GLOBAL TOP */
+
+    .global-top-layout {
+      margin-top: 65px;
+      padding-top: 55px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 90px;
+    }
+
+    /* IDENTIDAD DORADA DE GLOBAL TOP */
+
+    .global-top-layout {
+      border-top-color: rgba(215, 173, 85, .38);
+    }
+
+    .global-top-layout .feature-badge {
+      border-color: rgba(215, 173, 85, .48);
+      background: rgba(215, 173, 85, .13);
+      color: #e8c36f;
+    }
+
+    .global-top-layout .kiro-avatar {
+      border-color: rgba(215, 173, 85, .48);
+      background: #302719;
+    }
+
+    .global-top-layout .welcome-description p {
+      border-color: rgba(215, 173, 85, .20);
+    }
+
+    .global-top-layout .section-link {
+      color: #e8c36f;
+    }
+
+    .global-top-layout .section-link:hover {
+      color: #ffdf91;
     }
 
     /* FUNCIONES */
@@ -1229,6 +1267,11 @@
       .welcome-copy h3 { font-size: 24px; }
       .welcome-preview-image { border-radius: 10px; }
 
+      .global-top-layout {
+        margin-top: 50px;
+        padding-top: 40px;
+      }
+
       .features-section { padding: 60px 0 70px; }
       .features-heading { margin-bottom: 28px; }
       .features-heading p { font-size: 13px; }
@@ -1466,7 +1509,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN DE BIENVENIDA -->
+    <!-- SECCIÓN DE BIENVENIDAS Y GLOBAL TOP -->
     <section class="welcome-section" id="bienvenida">
       <div class="container">
 
@@ -1478,7 +1521,8 @@
           </p>
         </div>
 
-        <div class="welcome-layout">
+        <!-- MÓDULO: BIENVENIDAS -->
+        <div class="welcome-layout" id="bienvenidas">
 
           <div class="welcome-copy">
             <span class="feature-badge">♡ Bienvenidas</span>
@@ -1510,13 +1554,14 @@
           </div>
 
         </div>
-        
-            <div class="welcome-layout">
+
+        <!-- MÓDULO: GLOBAL TOP -->
+        <div class="welcome-layout global-top-layout" id="global-top">
 
           <div class="welcome-copy">
             <span class="feature-badge">♡ Global Top</span>
 
-            <h3>Que nadie llegue a un canal vacío</h3>
+            <h3>Reconoce a quienes destacan en tu comunidad</h3>
 
             <div class="welcome-description">
               <div class="kiro-avatar">
@@ -1524,14 +1569,15 @@
               </div>
 
               <p>
-                Saluda a cada persona que entra con su nombre.
-                Puedes personalizar el mensaje y el canal donde
-                Kiro publicará las bienvenidas.
+                Descubre el Global Top de Kiro y destaca a los
+                miembros que sobresalen en tu comunidad.
+                Un espacio para reconocer su participación
+                y darles protagonismo en tu servidor.
               </p>
             </div>
 
             <a class="section-link" href="dashboard.html">
-              Conoce las bienvenidas →
+              Conoce el Global Top →
             </a>
           </div>
 
@@ -1539,10 +1585,11 @@
             <img
               class="welcome-preview-image"
               src="iconos/Kiro-top.jpeg"
-              alt="Ejemplo completo del mensaje de bienvenida de Kiro en Discord">
+              alt="Ejemplo del ranking Global Top de Kiro en Discord">
           </div>
 
         </div>
+
       </div>
     </section>
 
@@ -1888,7 +1935,8 @@
 
     <nav class="menu-main-links" aria-label="Secciones de Kiro">
       <a href="#inicio">Inicio</a>
-      <a href="#bienvenida">Bienvenidas</a>
+      <a href="#bienvenidas">Bienvenidas</a>
+      <a href="#global-top">Global Top</a>
       <a href="#funciones">Todas las funciones</a>
       <a href="#comunidad">Comunidad</a>
       <a href="#premium">Kiro Premium</a>
@@ -1914,11 +1962,18 @@
         Alertas sociales
       </a>
 
-      <a class="module-link" href="#bienvenida">
+      <a class="module-link" href="#bienvenidas">
         <span class="module-icon">
           <img src="iconos/bienvenida.png" alt="">
         </span>
         Bienvenidas
+      </a>
+
+      <a class="module-link" href="#global-top">
+        <span class="module-icon">
+          <img src="iconos/Kiro-icon.jpg" alt="">
+        </span>
+        Global Top
       </a>
 
       <a class="module-link" href="#automatizacion">
