@@ -512,6 +512,154 @@
       transform: translateY(-2px);
     }
 
+    /* KIRO PREMIUM */
+
+    .premium-section {
+      padding: 65px 0 75px;
+      background: #071326;
+    }
+
+    .premium-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 34px 36px;
+      border: 1px solid rgba(255, 218, 132, .75);
+      border-radius: 22px;
+      background:
+        linear-gradient(112deg,
+          #d7ad55 0%,
+          #bd9140 43%,
+          #8d713d 69%,
+          #17324d 100%);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, .22),
+        0 0 28px rgba(211, 166, 75, .10);
+    }
+
+    .premium-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 330px;
+      height: 330px;
+      top: -190px;
+      right: -55px;
+      border-radius: 50%;
+      background: rgba(255, 231, 172, .30);
+      filter: blur(8px);
+    }
+
+    .premium-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 360px;
+      height: 360px;
+      bottom: -270px;
+      left: 35%;
+      border-radius: 50%;
+      background: rgba(7, 25, 48, .42);
+      filter: blur(25px);
+    }
+
+    .premium-content {
+      max-width: 760px;
+    }
+
+    .premium-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      padding: 6px 11px;
+      border: 1px solid rgba(35, 42, 48, .18);
+      border-radius: 999px;
+      background: rgba(20, 34, 49, .12);
+      color: #17263a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .premium-label span {
+      font-size: 15px;
+    }
+
+    .premium-card h2 {
+      max-width: 650px;
+      margin: 0 0 12px;
+      color: #10243a;
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.2;
+      font-weight: 950;
+    }
+
+    .premium-description {
+      max-width: 650px;
+      margin: 0;
+      color: #172b40;
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .premium-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 650px;
+      margin-top: 23px;
+      padding: 15px 17px;
+      border: 1px solid rgba(255, 225, 160, .30);
+      border-radius: 13px;
+      background: rgba(8, 27, 49, .88);
+      color: #f5e4bd;
+    }
+
+    .premium-notice-icon {
+      flex: 0 0 auto;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .premium-notice strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #f4d38e;
+      font-size: 14px;
+    }
+
+    .premium-notice p {
+      margin: 0;
+      color: #d6d8dc;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .premium-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 10px 16px;
+      border: 1px solid rgba(17, 39, 59, .25);
+      border-radius: 999px;
+      background: rgba(15, 37, 59, .90);
+      color: #f6d995;
+      font-size: 12px;
+      font-weight: 850;
+      cursor: default;
+    }
+
+    .premium-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e7bd67;
+      box-shadow: 0 0 10px rgba(255, 215, 135, .7);
+    }
+
     /* FONDO OSCURO DEL MENÚ */
 
     .menu-overlay {
@@ -830,6 +978,42 @@
         font-size: 12px;
       }
 
+      .premium-section {
+        padding: 45px 0 55px;
+      }
+
+      .premium-card {
+        padding: 25px 20px;
+        border-radius: 18px;
+        background:
+          linear-gradient(145deg,
+            #d9b15d 0%,
+            #c49a49 48%,
+            #8d713e 76%,
+            #17324d 100%);
+      }
+
+      .premium-card h2 {
+        font-size: 27px;
+      }
+
+      .premium-description {
+        font-size: 13px;
+      }
+
+      .premium-notice {
+        padding: 13px;
+        gap: 9px;
+      }
+
+      .premium-notice p {
+        font-size: 11px;
+      }
+
+      .premium-status {
+        font-size: 11px;
+      }
+
       .menu-sheet {
         padding-left: 17px;
         padding-right: 17px;
@@ -1097,6 +1281,48 @@
       </div>
     </section>
 
+    <!-- KIRO PREMIUM -->
+    <section class="premium-section" id="premium">
+      <div class="container">
+
+        <div class="premium-card">
+          <div class="premium-content">
+
+            <div class="premium-label">
+              <span>♛</span>
+              Kiro Premium
+            </div>
+
+            <h2>Con Premium, tu servidor tendrá más de mí</h2>
+
+            <p class="premium-description">
+              Estamos preparando una experiencia especial para
+              los servidores que quieran llevar Kiro un paso más allá.
+            </p>
+
+            <div class="premium-notice">
+              <span class="premium-notice-icon">✦</span>
+              <div>
+                <strong>Premium todavía no está disponible</strong>
+                <p>
+                  Estamos trabajando en esta función. Por ahora,
+                  puedes seguir disfrutando de las funciones actuales
+                  de Kiro. ¡Te avisaremos cuando esté listo!
+                </p>
+              </div>
+            </div>
+
+            <div class="premium-status">
+              <span class="premium-status-dot"></span>
+              Próximamente
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- FONDO OSCURO -->
@@ -1125,6 +1351,7 @@
       <a href="#bienvenida">Bienvenidas</a>
       <a href="#funciones">Todas las funciones</a>
       <a href="#comunidad">Comunidad</a>
+      <a href="#premium">Kiro Premium</a>
     </nav>
 
     <p class="menu-label">Módulos</p>
