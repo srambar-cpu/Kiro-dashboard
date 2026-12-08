@@ -582,9 +582,7 @@
       letter-spacing: .5px;
     }
 
-    .premium-label span {
-      font-size: 15px;
-    }
+    .premium-label span { font-size: 15px; }
 
     .premium-card h2 {
       max-width: 650px;
@@ -659,6 +657,87 @@
       background: #e7bd67;
       box-shadow: 0 0 10px rgba(255, 215, 135, .7);
     }
+
+    /* INVITACIÓN DE KIRO */
+
+    .invite-section {
+      position: relative;
+      overflow: hidden;
+      padding: 75px 0;
+      background: #071326;
+      border-top: 1px solid rgba(112, 202, 255, .10);
+      border-bottom: 1px solid rgba(112, 202, 255, .10);
+    }
+
+    .invite-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 45px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .invite-character {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .invite-character::before {
+      content: "";
+      position: absolute;
+      width: 85%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(52, 143, 240, .17);
+      filter: blur(65px);
+    }
+
+    .invite-character img {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 370px;
+      max-height: 390px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 22px rgba(80, 190, 255, .18));
+    }
+
+    .invite-copy { max-width: 510px; }
+
+    .invite-eyebrow {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .invite-copy h2 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.15;
+      font-weight: 950;
+    }
+
+    .invite-copy p {
+      margin: 0 0 25px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .invite-actions .button { min-height: 46px; }
 
     /* ¿TE AYUDO A EMPEZAR? */
 
@@ -754,9 +833,7 @@
       transition: gap .2s;
     }
 
-    .start-card:hover .start-card-link {
-      gap: 13px;
-    }
+    .start-card:hover .start-card-link { gap: 13px; }
 
     /* FONDO OSCURO DEL MENÚ */
 
@@ -1041,9 +1118,7 @@
       .section-heading p { font-size: 13px; }
       .welcome-copy h3 { font-size: 24px; }
 
-      .welcome-preview-image {
-        border-radius: 10px;
-      }
+      .welcome-preview-image { border-radius: 10px; }
 
       .features-section { padding: 60px 0 70px; }
       .features-heading { margin-bottom: 28px; }
@@ -1054,9 +1129,7 @@
         gap: 0 12px;
       }
 
-      .feature-card {
-        padding: 19px 9px 22px;
-      }
+      .feature-card { padding: 19px 9px 22px; }
 
       .feature-icon {
         width: 39px;
@@ -1076,9 +1149,7 @@
         font-size: 12px;
       }
 
-      .premium-section {
-        padding: 45px 0 55px;
-      }
+      .premium-section { padding: 45px 0 55px; }
 
       .premium-card {
         padding: 25px 20px;
@@ -1091,56 +1162,56 @@
             #17324d 100%);
       }
 
-      .premium-card h2 {
-        font-size: 27px;
-      }
-
-      .premium-description {
-        font-size: 13px;
-      }
+      .premium-card h2 { font-size: 27px; }
+      .premium-description { font-size: 13px; }
 
       .premium-notice {
         padding: 13px;
         gap: 9px;
       }
 
-      .premium-notice p {
-        font-size: 11px;
+      .premium-notice p { font-size: 11px; }
+      .premium-status { font-size: 11px; }
+
+      /* INVITACIÓN EN MÓVILES */
+
+      .invite-section { padding: 55px 0 65px; }
+
+      .invite-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        text-align: center;
       }
 
-      .premium-status {
-        font-size: 11px;
+      .invite-character img {
+        width: 75%;
+        max-height: 270px;
       }
 
-      .start-section {
-        padding: 60px 0 65px;
-      }
+      .invite-copy { margin: 0 auto; }
+      .invite-copy h2 { font-size: 31px; }
+      .invite-copy p { font-size: 13px; }
 
-      .start-heading {
-        margin-bottom: 30px;
-      }
+      .invite-actions { display: grid; }
+      .invite-actions .button { width: 100%; }
 
-      .start-heading p {
-        font-size: 13px;
-      }
+      .start-section { padding: 60px 0 65px; }
+      .start-heading { margin-bottom: 30px; }
+      .start-heading p { font-size: 13px; }
 
       .start-grid {
         grid-template-columns: 1fr;
         gap: 13px;
       }
 
-      .start-card {
-        padding: 21px 18px;
-      }
+      .start-card { padding: 21px 18px; }
 
       .start-icon {
         margin-bottom: 14px;
         font-size: 27px;
       }
 
-      .start-card p {
-        margin-bottom: 15px;
-      }
+      .start-card p { margin-bottom: 15px; }
 
       .menu-sheet {
         padding-left: 17px;
@@ -1313,7 +1384,6 @@
 
         <div class="features-grid">
 
-          <!-- ALERTAS SOCIALES -->
           <article class="feature-card" id="alertas-sociales">
             <div class="feature-icon">
               <img src="iconos/alertas-sociales.png" alt="">
@@ -1325,7 +1395,6 @@
             </p>
           </article>
 
-          <!-- COMUNIDAD -->
           <article class="feature-card" id="comunidad">
             <div class="feature-icon">
               <img src="iconos/comunidad.png" alt="">
@@ -1337,7 +1406,6 @@
             </p>
           </article>
 
-          <!-- MODERACIÓN -->
           <article class="feature-card" id="moderacion">
             <div class="feature-icon">
               <img src="iconos/moderacion.png" alt="">
@@ -1349,7 +1417,6 @@
             </p>
           </article>
 
-          <!-- AUTOMATIZACIÓN -->
           <article class="feature-card" id="automatizacion">
             <div class="feature-icon">
               <img src="iconos/automatizacion.png" alt="">
@@ -1361,7 +1428,6 @@
             </p>
           </article>
 
-          <!-- ECONOMÍA -->
           <article class="feature-card" id="economia">
             <div class="feature-icon">
               <img src="iconos/economia.png" alt="">
@@ -1373,7 +1439,6 @@
             </p>
           </article>
 
-          <!-- UTILIDADES -->
           <article class="feature-card" id="utilidades">
             <div class="feature-icon">
               <img src="iconos/utilidades.png" alt="">
@@ -1385,7 +1450,6 @@
             </p>
           </article>
 
-          <!-- DIVERSIÓN -->
           <article class="feature-card" id="diversion">
             <div class="feature-icon">
               <img src="iconos/diversion.png" alt="">
@@ -1399,7 +1463,6 @@
 
         </div>
 
-        <!-- BOTÓN DENTRO DE LA MISMA SECCIÓN -->
         <div class="features-action">
           <a class="features-commands-button" href="comandos.html">
             Ver todos los comandos →
@@ -1451,6 +1514,54 @@
       </div>
     </section>
 
+    <!-- INVITACIÓN DE KIRO -->
+    <section class="invite-section" id="invitar">
+      <div class="container">
+
+        <div class="invite-layout">
+
+          <div class="invite-character">
+            <img
+              src="iconos/kiro-silhouette.png"
+              alt="Silueta azul hielo de Kiro">
+          </div>
+
+          <div class="invite-copy">
+
+            <span class="invite-eyebrow">
+              KIRO TE ESTÁ ESPERANDO
+            </span>
+
+            <h2>¿Me llevas a tu servidor?</h2>
+
+            <p>
+              ¡Estoy listo para acompañar a tu comunidad!
+              Añádeme a tu servidor y descubre todas las
+              herramientas que podemos utilizar juntos.
+            </p>
+
+            <div class="invite-actions">
+
+              <a class="button button-primary"
+                href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663"
+                target="_blank" rel="noopener">
+                Añadir a Discord →
+              </a>
+
+              <a class="button button-secondary"
+                href="dashboard.html">
+                Abrir Dashboard
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- ¿TE AYUDO A EMPEZAR? -->
     <section class="start-section" id="empezar">
       <div class="container">
@@ -1465,7 +1576,6 @@
 
         <div class="start-grid">
 
-          <!-- GUÍAS -->
           <a class="start-card" href="guias.html">
             <div class="start-icon">📘</div>
 
@@ -1481,7 +1591,6 @@
             </span>
           </a>
 
-          <!-- PREGUNTAS FRECUENTES -->
           <a class="start-card" href="preguntas-frecuentes.html">
             <div class="start-icon">❔</div>
 
@@ -1497,7 +1606,6 @@
             </span>
           </a>
 
-          <!-- SERVIDOR DE SOPORTE -->
           <a class="start-card"
             href="https://discord.com"
             target="_blank"
@@ -1550,6 +1658,7 @@
       <a href="#funciones">Todas las funciones</a>
       <a href="#comunidad">Comunidad</a>
       <a href="#premium">Kiro Premium</a>
+      <a href="#invitar">Añadir Kiro</a>
       <a href="#empezar">Guías y ayuda</a>
     </nav>
 
