@@ -660,6 +660,96 @@
       box-shadow: 0 0 10px rgba(255, 215, 135, .7);
     }
 
+    /* ¿TE AYUDO A EMPEZAR? */
+
+    .start-section {
+      padding: 75px 0 85px;
+      background: #0b192d;
+      border-top: 1px solid rgba(112, 202, 255, .10);
+    }
+
+    .start-heading {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .start-heading h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .start-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .start-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 25px 22px;
+      border: 1px solid rgba(112, 202, 255, .13);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #102640, #0d1e34);
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .start-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(112, 212, 255, .42);
+      background: linear-gradient(145deg, #15314f, #10243d);
+    }
+
+    .start-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1px solid rgba(112, 212, 255, .18);
+      border-radius: 13px;
+      background: rgba(52, 143, 240, .12);
+      color: var(--blue);
+      font-size: 23px;
+    }
+
+    .start-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    .start-card p {
+      flex: 1;
+      margin: 0 0 20px;
+      color: #aebed2;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .start-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 850;
+      transition: gap .2s;
+    }
+
+    .start-card-link:hover { gap: 13px; }
+
     /* FONDO OSCURO DEL MENÚ */
 
     .menu-overlay {
@@ -1014,6 +1104,37 @@
         font-size: 11px;
       }
 
+      .start-section {
+        padding: 60px 0 65px;
+      }
+
+      .start-heading {
+        margin-bottom: 30px;
+      }
+
+      .start-heading p {
+        font-size: 13px;
+      }
+
+      .start-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .start-card {
+        padding: 21px 18px;
+      }
+
+      .start-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 14px;
+      }
+
+      .start-card p {
+        margin-bottom: 15px;
+      }
+
       .menu-sheet {
         padding-left: 17px;
         padding-right: 17px;
@@ -1290,7 +1411,7 @@
 
             <div class="premium-label">
               <span>🜲</span>
-               premium
+              premium
             </div>
 
             <h2>Con Premium, tu servidor tendrá más de mí</h2>
@@ -1323,6 +1444,74 @@
       </div>
     </section>
 
+    <!-- ¿TE AYUDO A EMPEZAR? -->
+    <section class="start-section" id="empezar">
+      <div class="container">
+
+        <div class="start-heading">
+          <h2>¿Te ayudo a empezar?</h2>
+          <p>
+            Encuentra lo que necesitas para conocer Kiro,
+            resolver tus dudas y formar parte de la comunidad.
+          </p>
+        </div>
+
+        <div class="start-grid">
+
+          <!-- GUÍAS -->
+          <article class="start-card">
+            <div class="start-icon">📘</div>
+
+            <h3>Guías</h3>
+
+            <p>
+              Aprende a añadir Kiro, configurar sus funciones
+              y aprovechar las herramientas de tu servidor.
+            </p>
+
+            <a class="start-card-link" href="guias.html">
+              Explorar guías →
+            </a>
+          </article>
+
+          <!-- PREGUNTAS FRECUENTES -->
+          <article class="start-card">
+            <div class="start-icon">❔</div>
+
+            <h3>Preguntas frecuentes</h3>
+
+            <p>
+              Resuelve dudas sobre Kiro, sus comandos,
+              la configuración y el funcionamiento del Dashboard.
+            </p>
+
+            <a class="start-card-link" href="preguntas-frecuentes.html">
+              Resolver mis dudas →
+            </a>
+          </article>
+
+          <!-- SERVIDOR DE SOPORTE -->
+          <article class="start-card">
+            <div class="start-icon">💬</div>
+
+            <h3>Servidor de soporte</h3>
+
+            <p>
+              ¿Necesitas ayuda? Próximamente podrás contactar
+              con la comunidad de Kiro desde nuestro servidor.
+            </p>
+
+            <a class="start-card-link"
+              href="https://discord.com"
+              target="_blank" rel="noopener">
+              Visitar Discord →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- FONDO OSCURO -->
@@ -1352,6 +1541,7 @@
       <a href="#funciones">Todas las funciones</a>
       <a href="#comunidad">Comunidad</a>
       <a href="#premium">Kiro Premium</a>
+      <a href="#empezar">Guías y ayuda</a>
     </nav>
 
     <p class="menu-label">Módulos</p>
