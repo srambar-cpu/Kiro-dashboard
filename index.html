@@ -707,8 +707,6 @@
       outline-offset: 4px;
     }
 
-    /* Emojis sueltos, sin recuadro */
-
     .start-icon {
       display: block;
       margin-bottom: 18px;
@@ -891,6 +889,17 @@
     .invite-actions .button {
       min-width: 205px;
       min-height: 46px;
+    }
+
+    /* ICONOS DE LOS BOTONES DE INVITACIÓN */
+
+    .invite-actions .discord-icon,
+    .invite-actions .dashboard-icon {
+      display: block;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      object-fit: contain;
     }
 
     /* FONDO OSCURO DEL MENÚ */
@@ -1227,8 +1236,6 @@
 
       .premium-notice p { font-size: 11px; }
       .premium-status { font-size: 11px; }
-
-      /* TARJETAS DE AYUDA EN MÓVILES */
 
       .start-section { padding: 60px 0 65px; }
       .start-heading { margin-bottom: 30px; }
@@ -1656,20 +1663,18 @@
       </div>
     </section>
 
-    <!-- INVITACIÓN DE KIRO: DEBAJO DE LAS TARJETAS -->
+    <!-- INVITACIÓN DE KIRO -->
     <section class="invite-section" id="invitar">
       <div class="container">
 
         <div class="invite-layout">
 
-          <!-- SILUETA DE KIRO -->
           <div class="invite-character">
             <img
               src="iconos/kiro-silhouette.png"
               alt="Silueta azul hielo de Kiro">
           </div>
 
-          <!-- TEXTO Y MENSAJE DE DISCORD -->
           <div class="invite-copy">
 
             <span class="invite-eyebrow">
@@ -1699,11 +1704,17 @@
               <a class="button button-primary"
                 href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663"
                 target="_blank" rel="noopener">
-                Añadir a Discord →
+                <img class="discord-icon"
+                  src="iconos/discord.png"
+                  alt="">
+                Añadir a Discord
               </a>
 
               <a class="button button-secondary"
                 href="dashboard.html">
+                <img class="dashboard-icon"
+                  src="iconos/dashboard.png"
+                  alt="">
                 Abrir Dashboard
               </a>
 
