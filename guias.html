@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="Guías y tutoriales oficiales de Kiro para Discord.">
+<title>Guías y tutoriales — Kiro</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#071326;
+  --panel:#0d2039;
+  --panel-light:#112b4a;
+  --blue:#70d4ff;
+  --blue-strong:#348ff0;
+  --white:#f4f9ff;
+  --muted:#afc2d9;
+  --line:rgba(112,202,255,.18);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+.container {width:min(1120px,calc(100% - 36px));margin:auto}
+
+.header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(5,16,32,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+}
+.nav {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:21px;
+  font-weight:900;
+}
+.brand img {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  object-fit:cover;
+}
+.brand-mark {color:var(--blue)}
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:23px;
+  color:var(--muted);
+  font-size:13px;
+}
+.nav-links a:hover {color:var(--blue)}
+.button {
+  min-height:41px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:9px 17px;
+  border:1px solid transparent;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+.button:hover {transform:translateY(-2px)}
+.primary {
+  background:linear-gradient(110deg,var(--blue),var(--blue-strong));
+  color:#06172b;
+}
+.secondary {
+  background:#10243d;
+  border-color:#42617e;
+  color:var(--white);
+}
+.menu-button {
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#0c2038;
+  color:white;
+  font-size:21px;
+}
+
+/* PORTADA */
+.hero {padding:65px 0 38px}
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#102640;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.8px;
+}
+.hero h1 {
+  margin:17px 0 10px;
+  font-size:clamp(35px,6vw,55px);
+  line-height:1.12;
+  letter-spacing:-1.8px;
+}
+.hero h1 span {color:var(--blue)}
+.hero-description {
+  max-width:690px;
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+}
+.welcome-message {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  max-width:760px;
+  margin-top:24px;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#112943;
+}
+.welcome-message img {
+  width:39px;
+  height:39px;
+  flex:0 0 39px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.welcome-message p {
+  margin:0;
+  color:#d0deed;
+  font-size:13px;
+}
+
+/* BUSCADOR */
+.search-section {padding:12px 0 30px}
+.search-form {
+  display:flex;
+  gap:10px;
+  max-width:650px;
+}
+.search-form input {
+  min-width:0;
+  flex:1;
+  min-height:46px;
+  padding:0 15px;
+  border:1px solid #38536f;
+  border-radius:12px;
+  outline:none;
+  background:#0d2039;
+  color:var(--white);
+  font-size:13px;
+}
+.search-form input:focus {border-color:var(--blue)}
+.search-form input::placeholder {color:#849bb5}
+.search-form button {
+  min-width:95px;
+  border:0;
+  border-radius:12px;
+  background:#183653;
+  color:var(--white);
+  font-size:13px;
+  font-weight:850;
+  cursor:pointer;
+}
+.search-form button:hover {background:#21496e}
+.search-hint {
+  margin:9px 0 0;
+  color:#8299b2;
+  font-size:11px;
+}
+
+/* LISTA DE GUÍAS */
+.guides-section {padding:15px 0 80px}
+.guides-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:22px;
+}
+.guides-heading h2 {
+  margin:0;
+  font-size:23px;
+}
+.guides-heading p {
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.guides-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:19px;
+}
+.guide-card {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(112,202,255,.12);
+  border-radius:17px;
+  background:linear-gradient(145deg,#112943,#0d1e34);
+  transition:transform .2s,border-color .2s;
+}
+.guide-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(112,212,255,.42);
+}
+.guide-cover {
+  height:175px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#23517a,#10243d 70%);
+}
+.guide-cover img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.guide-symbol {
+  color:var(--blue);
+  font-size:65px;
+  font-weight:900;
+  text-shadow:0 0 30px #348ff088;
+}
+.guide-content {padding:17px}
+.guide-category {
+  color:var(--blue);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.guide-content h3 {
+  margin:6px 0;
+  font-size:16px;
+  line-height:1.35;
+}
+.guide-content p {
+  min-height:42px;
+  margin:0;
+  color:#aebed2;
+  font-size:12px;
+  line-height:1.6;
+}
+.guide-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:17px;
+}
+.read-time {
+  color:#91a8c0;
+  font-size:10px;
+}
+.read-link {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:850;
+}
+.coming-label {
+  color:#d8bd7b;
+  font-size:10px;
+  font-weight:800;
+}
+.no-results {
+  display:none;
+  padding:35px 15px;
+  border:1px dashed #38536f;
+  border-radius:14px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+/* ARTÍCULOS */
+.article-section {
+  display:none;
+  padding:20px 0 85px;
+}
+.article-section.active {display:block}
+.back-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:23px;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:800;
+}
+.article {
+  max-width:800px;
+  margin:auto;
+  padding:clamp(20px,5vw,38px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#0d2039;
+}
+.article-category {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.article h2 {
+  margin:8px 0 10px;
+  font-size:clamp(26px,5vw,36px);
+  line-height:1.2;
+}
+.article-intro {
+  margin:0 0 28px;
+  color:var(--muted);
+  font-size:14px;
+}
+.article h3 {
+  margin:27px 0 8px;
+  color:var(--blue);
+  font-size:17px;
+}
+.article p,.article li {
+  color:#c2d1e1;
+  font-size:13px;
+  line-height:1.8;
+}
+.article ol,.article ul {padding-left:22px}
+.article li {padding:3px 0}
+.article-note {
+  margin-top:22px;
+  padding:14px 16px;
+  border-left:3px solid var(--blue);
+  border-radius:7px;
+  background:#122b46;
+  color:#c7d9ea;
+  font-size:12px;
+}
+.article-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+}
+
+/* PIE */
+.footer {
+  padding:28px 0 20px;
+  background:#0c1d33;
+  border-top:1px solid var(--line);
+}
+.footer-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+}
+.footer-brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:18px;
+  font-weight:900;
+}
+.footer-brand img {
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  object-fit:cover;
+}
+.footer p {
+  margin:8px 0 0;
+  color:#91a8c0;
+  font-size:11px;
+}
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:23px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+  color:#8299b2;
+  font-size:10px;
+}
+.footer-bottom a:hover {color:var(--blue)}
+
+@media(max-width:650px) {
+  .container {width:calc(100% - 30px)}
+  .nav {min-height:63px}
+  .nav-links {display:none}
+  .menu-button {display:block}
+  .nav .secondary {display:none}
+  .hero {padding:48px 0 28px}
+  .hero h1 {font-size:38px}
+  .hero-description {font-size:13px}
+  .welcome-message {align-items:flex-start}
+  .search-form {gap:7px}
+  .search-form button {min-width:76px}
+  .guides-grid {grid-template-columns:1fr;gap:14px}
+  .guide-cover {height:165px}
+  .guide-content p {min-height:0}
+  .guides-heading {align-items:flex-start;flex-direction:column}
+  .footer-top {align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="iconos/Kiro-icon.jpg" alt="">
+      Kiro <span class="brand-mark">✦</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#funciones">Funciones</a>
+      <a href="comandos.html">Comandos</a>
+    </nav>
+
+    <a class="button secondary" href="dashboard.html">Dashboard</a>
+    <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="container hero" id="inicio">
+    <span class="eyebrow">✦ GUÍAS DE KIRO</span>
+    <h1>Guías y <span>tutoriales</span></h1>
+    <p class="hero-description">
+      Explora tutoriales paso a paso para aprender a utilizar Kiro,
+      configurar tu servidor y conocer las herramientas disponibles.
+    </p>
+
+    <div class="welcome-message">
+      <img src="iconos/Kiro-icon.jpg" alt="Kiro">
+      <p>
+        ¡Hola! Soy Kiro. Aquí encontrarás ayuda para comenzar.
+        Elige una guía y vamos paso a paso.
+      </p>
+    </div>
+  </section>
+
+  <section class="container search-section">
+    <form class="search-form" id="searchForm">
+      <input id="searchInput" type="search"
+        placeholder="⌕ Buscar guías..." autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+    <p class="search-hint">Puedes buscar por título o tema.</p>
+  </section>
+
+  <section class="container guides-section" id="guidesSection">
+    <div class="guides-heading">
+      <div>
+        <h2>Explora las guías</h2>
+        <p id="guideCount">Tutoriales para comenzar con Kiro.</p>
+      </div>
+    </div>
+
+    <div class="guides-grid" id="guidesGrid">
+
+      <article class="guide-card" data-search="añadir invitar agregar instalar discord servidor permisos">
+        <div class="guide-cover">
+          <img src="kiro-hero.jpg" alt="Kiro">
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Primeros pasos</span>
+          <h3>Añade Kiro a tu servidor</h3>
+          <p>Aprende a invitar al bot y concederle los permisos necesarios.</p>
+          <div class="guide-bottom">
+            <span class="read-time">3 min de lectura</span>
+            <a class="read-link" href="#guia-invitar" data-article="guia-invitar">Leer guía →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-search="dashboard panel iniciar sesión cuenta discord acceso">
+        <div class="guide-cover">
+          <div class="guide-symbol">⌘</div>
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Dashboard</span>
+          <h3>Entra al Dashboard de Kiro</h3>
+          <p>Conoce cómo iniciar sesión con Discord y acceder al panel.</p>
+          <div class="guide-bottom">
+            <span class="read-time">3 min de lectura</span>
+            <a class="read-link" href="#guia-dashboard" data-article="guia-dashboard">Leer guía →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-search="servidor seleccionar administrar permisos administrador acceso">
+        <div class="guide-cover">
+          <div class="guide-symbol">◇</div>
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Dashboard</span>
+          <h3>Acceso y selección de servidores</h3>
+          <p>Entiende qué necesitas para administrar un servidor desde Kiro.</p>
+          <div class="guide-bottom">
+            <span class="read-time">3 min de lectura</span>
+            <a class="read-link" href="#guia-servidores" data-article="guia-servidores">Leer guía →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-search="comandos help top global ayuda bot">
+        <div class="guide-cover">
+          <div class="guide-symbol">/</div>
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Comandos</span>
+          <h3>Conoce los comandos de Kiro</h3>
+          <p>Descubre los comandos que puedes utilizar actualmente.</p>
+          <div class="guide-bottom">
+            <span class="read-time">2 min de lectura</span>
+            <a class="read-link" href="#guia-comandos" data-article="guia-comandos">Leer guía →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-search="bienvenidas bienvenida mensajes configuración canal">
+        <div class="guide-cover">
+          <div class="guide-symbol">♡</div>
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Comunidad</span>
+          <h3>Configura las bienvenidas</h3>
+          <p>Próximamente: aprende a personalizar los mensajes de bienvenida.</p>
+          <div class="guide-bottom">
+            <span class="coming-label">En preparación</span>
+            <span class="read-time">Próximamente</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="guide-card" data-search="anuncios notificaciones avisos canal configuración">
+        <div class="guide-cover">
+          <div class="guide-symbol">✦</div>
+        </div>
+        <div class="guide-content">
+          <span class="guide-category">Configuración</span>
+          <h3>Configura los avisos de Kiro</h3>
+          <p>Próximamente: conoce las opciones de anuncios y notificaciones.</p>
+          <div class="guide-bottom">
+            <span class="coming-label">En preparación</span>
+            <span class="read-time">Próximamente</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      No encontramos guías con ese nombre. Prueba con otra búsqueda.
+    </div>
+  </section>
+
+  <!-- GUÍA: INVITAR -->
+  <section class="article-section" id="guia-invitar">
+    <div class="container">
+      <a href="#inicio" class="back-link">← Volver a las guías</a>
+      <article class="article">
+        <span class="article-category">Primeros pasos</span>
+        <h2>Añade Kiro a tu servidor</h2>
+        <p class="article-intro">
+          Sigue estos pasos para invitar a Kiro a un servidor de Discord
+          que puedas administrar.
+        </p>
+
+        <h3>Antes de comenzar</h3>
+        <p>
+          Necesitas una cuenta de Discord y permiso para administrar
+          el servidor al que quieres añadir el bot.
+        </p>
+
+        <h3>Pasos para invitar a Kiro</h3>
+        <ol>
+          <li>Pulsa el botón «Añadir Kiro a Discord».</li>
+          <li>Inicia sesión en Discord si te lo solicita.</li>
+          <li>Selecciona el servidor donde quieres instalar Kiro.</li>
+          <li>Revisa los permisos que solicita la aplicación.</li>
+          <li>Autoriza la instalación y completa la verificación de Discord si aparece.</li>
+        </ol>
+
+        <div class="article-note">
+          Importante: Discord puede solicitar una confirmación adicional.
+          Los permisos disponibles dependen de la autorización que aceptes.
+        </div>
+
+        <div class="article-actions">
+          <a class="button primary" target="_blank" rel="noopener"
+            href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663">
+            Añadir Kiro a Discord →
+          </a>
+          <a class="button secondary" href="index.html">Volver al inicio</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GUÍA: DASHBOARD -->
+  <section class="article-section" id="guia-dashboard">
+    <div class="container">
+      <a href="#inicio" class="back-link">← Volver a las guías</a>
+      <article class="article">
+        <span class="article-category">Dashboard</span>
+        <h2>Entra al Dashboard de Kiro</h2>
+        <p class="article-intro">
+          El Dashboard es el espacio web desde el que puedes acceder
+          a las herramientas de administración de Kiro.
+        </p>
+
+        <h3>Cómo iniciar sesión</h3>
+        <ol>
+          <li>Abre el Dashboard de Kiro.</li>
+          <li>Pulsa el botón para iniciar sesión con Discord.</li>
+          <li>Autoriza la conexión con tu cuenta de Discord.</li>
+          <li>Espera a que Kiro compruebe tu acceso.</li>
+        </ol>
+
+        <h3>¿No puedes entrar?</h3>
+        <p>
+          Comprueba que estás usando la cuenta correcta de Discord.
+          También necesitas administrar al menos un servidor donde Kiro
+          esté instalado.
+        </p>
+
+        <div class="article-note">
+          El inicio de sesión utiliza Discord. No compartas tu contraseña
+          ni los datos privados de tu cuenta con nadie.
+        </div>
+
+        <div class="article-actions">
+          <a class="button primary" href="dashboard.html">Abrir Dashboard →</a>
+          <a class="button secondary" href="index.html">Volver al inicio</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GUÍA: SERVIDORES -->
+  <section class="article-section" id="guia-servidores">
+    <div class="container">
+      <a href="#inicio" class="back-link">← Volver a las guías</a>
+      <article class="article">
+        <span class="article-category">Dashboard</span>
+        <h2>Acceso y selección de servidores</h2>
+        <p class="article-intro">
+          Kiro protege el acceso al Dashboard para que solo puedan
+          entrar usuarios con permisos suficientes en un servidor elegible.
+        </p>
+
+        <h3>¿Quién puede acceder?</h3>
+        <p>
+          Debes administrar al menos un servidor de Discord donde Kiro
+          esté instalado. Se comprueban los permisos de propietario,
+          Administrador o Gestionar servidor.
+        </p>
+
+        <h3>¿Qué pasa si no cumples los requisitos?</h3>
+        <ol>
+          <li>Comprueba si Kiro está instalado en tu servidor.</li>
+          <li>Verifica que tienes permisos para administrarlo.</li>
+          <li>Si no administras ningún servidor elegible, solicita al
+              administrador que te conceda los permisos necesarios
+              o instala Kiro en un servidor que tú administres.</li>
+          <li>Vuelve a iniciar sesión en el Dashboard.</li>
+        </ol>
+
+        <div class="article-note">
+          Tener una cuenta de Discord no es suficiente por sí solo:
+          también debes cumplir los requisitos de acceso al Dashboard.
+        </div>
+
+        <div class="article-actions">
+          <a class="button primary" href="dashboard.html">Ir al Dashboard →</a>
+          <a class="button secondary" href="index.html">Volver al inicio</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GUÍA: COMANDOS -->
+  <section class="article-section" id="guia-comandos">
+    <div class="container">
+      <a href="#inicio" class="back-link">← Volver a las guías</a>
+      <article class="article">
+        <span class="article-category">Comandos</span>
+        <h2>Conoce los comandos de Kiro</h2>
+        <p class="article-intro">
+          Estos son los comandos que se encuentran disponibles
+          actualmente en Kiro.
+        </p>
+
+        <h3>!help</h3>
+        <p>
+          Muestra la ayuda de Kiro y permite consultar información
+          sobre sus comandos.
+        </p>
+
+        <h3>!globaltop</h3>
+        <p>
+          Permite consultar el ranking global disponible de Kiro.
+        </p>
+
+        <div class="article-note">
+          La lista de comandos puede crecer a medida que Kiro reciba
+          nuevas funciones. Consulta la página de comandos para ver
+          la información más reciente.
+        </div>
+
+        <div class="article-actions">
+          <a class="button primary" href="comandos.html">Ver todos los comandos →</a>
+          <a class="button secondary" href="index.html">Volver al inicio</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="footer-brand" href="index.html">
+          <img src="iconos/Kiro-icon.jpg" alt="">
+          Kiro <span class="brand-mark">✦</span>
+        </a>
+        <p>Un neko que cuida tu servidor de Discord.</p>
+      </div>
+      <div>
+        <a class="button primary" target="_blank" rel="noopener"
+          href="https://discord.com/oauth2/authorize?client_id=1576139461040017478&amp;scope=bot%20applications.commands&amp;permissions=8866461766385663">
+          Añadir Kiro a Discord
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="index.html">← Volver a Kiro</a>
+      <span>© 2026 Kiro. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const cards = [...document.querySelectorAll(".guide-card")];
+const noResults = document.getElementById("noResults");
+const guideCount = document.getElementById("guideCount");
+const guidesSection = document.getElementById("guidesSection");
+const articles = [...document.querySelectorAll(".article-section")];
+
+function searchGuides() {
+  const query = searchInput.value.trim().toLocaleLowerCase("es");
+  let visible = 0;
+
+  cards.forEach(card => {
+    const content = (card.innerText + " " + card.dataset.search)
+      .toLocaleLowerCase("es");
+    const matches = content.includes(query);
+    card.style.display = matches ? "" : "none";
+    if (matches) visible++;
+  });
+
+  noResults.style.display = visible ? "none" : "block";
+  guideCount.textContent = query
+    ? visible + (visible === 1 ? " guía encontrada." : " guías encontradas.")
+    : "Tutoriales para comenzar con Kiro.";
+}
+
+searchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  searchGuides();
+});
+
+searchInput.addEventListener("input", searchGuides);
+
+function showArticle(articleId) {
+  const target = document.getElementById(articleId);
+  if (!target) return;
+
+  guidesSection.style.display = "none";
+  articles.forEach(article => article.classList.remove("active"));
+  target.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showGuides() {
+  articles.forEach(article => article.classList.remove("active"));
+  guidesSection.style.display = "";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-article]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showArticle(link.dataset.article);
+    history.replaceState(null,"","#"+link.dataset.article);
+  });
+});
+
+document.querySelectorAll(".back-link").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showGuides();
+    history.replaceState(null,"","#inicio");
+  });
+});
+
+function handleHash() {
+  const id = location.hash.slice(1);
+  if (id.startsWith("guia-")) {
+    showArticle(id);
+  } else {
+    showGuides();
+  }
+}
+
+window.addEventListener("hashchange",handleHash);
+handleHash();
+</script>
+
+</body>
+</html>
