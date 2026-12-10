@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071326">
-<meta name="description" content="Descubre los comandos disponibles de Kiro para Discord.">
-<title>Comandos — Kiro</title>
+<meta name="description" content="Encuentra respuestas a las preguntas más frecuentes sobre Kiro para Discord.">
+<title>Preguntas frecuentes — Kiro</title>
+
 <style>
 :root{
   color-scheme:dark;
@@ -18,8 +19,11 @@
   --muted:#afc2d9;
   --line:rgba(112,202,255,.18);
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
   margin:0;
   background:var(--bg);
@@ -27,9 +31,15 @@ body{
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   line-height:1.6;
 }
+
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-.container{width:min(1050px,calc(100% - 36px));margin:auto}
+
+.container{
+  width:min(1050px,calc(100% - 36px));
+  margin:auto;
+}
+
 .header{
   position:sticky;
   top:0;
@@ -38,6 +48,7 @@ button,input,select{font:inherit}
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(16px);
 }
+
 .nav{
   min-height:68px;
   display:flex;
@@ -45,9 +56,24 @@ button,input,select{font:inherit}
   justify-content:space-between;
   gap:15px;
 }
-.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900}
-.brand img{width:38px;height:38px;object-fit:cover;border-radius:12px}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:21px;
+  font-weight:900;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
 .brand span{color:var(--blue)}
+
 .back{
   padding:9px 15px;
   border:1px solid var(--line);
@@ -57,10 +83,12 @@ button,input,select{font:inherit}
   font-size:13px;
   font-weight:750;
 }
+
 .hero{
   padding:75px 0 48px;
   text-align:center;
 }
+
 .eyebrow{
   display:inline-block;
   padding:6px 12px;
@@ -71,19 +99,23 @@ button,input,select{font:inherit}
   font-size:12px;
   font-weight:800;
 }
+
 .hero h1{
   margin:18px 0 10px;
   font-size:clamp(35px,7vw,57px);
   line-height:1.1;
   letter-spacing:-1.8px;
 }
+
 .hero h1 span{color:var(--blue)}
+
 .hero p{
   max-width:570px;
   margin:0 auto;
   color:var(--muted);
   font-size:15px;
 }
+
 .intro{
   max-width:600px;
   display:flex;
@@ -96,6 +128,7 @@ button,input,select{font:inherit}
   background:var(--panel);
   text-align:left;
 }
+
 .intro img{
   width:38px;
   height:38px;
@@ -103,14 +136,18 @@ button,input,select{font:inherit}
   border-radius:50%;
   object-fit:cover;
 }
+
 .intro p{font-size:13px}
-.commands-section{padding:20px 0 85px}
+
+.faq-section{padding:20px 0 85px}
+
 .toolbar{
   display:grid;
-  grid-template-columns:1fr 190px;
+  grid-template-columns:1fr 220px;
   gap:10px;
   margin-bottom:23px;
 }
+
 .search-box,.category{
   width:100%;
   min-height:48px;
@@ -121,79 +158,94 @@ button,input,select{font:inherit}
   background:#0c1d33;
   color:var(--white);
 }
-.search-box:focus,.category:focus{border-color:var(--blue)}
+
+.search-box:focus,.category:focus{
+  border-color:var(--blue);
+}
+
 .search-box::placeholder{color:#879db5}
+
 .results-label{
-  margin:0 0 13px;
+  margin:0 0 18px;
   color:var(--muted);
   font-size:13px;
 }
-.command-list{display:grid;gap:12px}
-.command-card{
+
+.faq-group{margin-bottom:27px}
+
+.group-title{
   display:flex;
   align-items:center;
-  gap:14px;
-  padding:17px;
-  border:1px solid rgba(112,202,255,.12);
-  border-radius:15px;
-  background:var(--panel);
-  transition:border .2s,transform .2s,background .2s;
-}
-.command-card:hover{
-  border-color:rgba(112,212,255,.4);
-  background:var(--panel-light);
-  transform:translateY(-2px);
-}
-.command-symbol{
-  width:43px;
-  height:43px;
-  flex:0 0 43px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#103454;
+  gap:10px;
+  margin:0 0 12px;
   color:var(--blue);
-  font-size:23px;
-  font-weight:900;
-}
-.command-info{flex:1;min-width:0}
-.command-name{
-  margin:0;
-  font-size:15px;
+  font-size:16px;
   font-weight:850;
 }
-.command-name code{color:var(--blue);font-family:monospace}
-.command-description{
-  margin:4px 0 0;
-  color:var(--muted);
-  font-size:12px;
+
+.group-title span{font-size:19px}
+
+.faq-list{
+  display:grid;
+  gap:10px;
 }
-.command-meta{
+
+.faq-item{
+  overflow:hidden;
+  border:1px solid rgba(112,202,255,.14);
+  border-radius:14px;
+  background:var(--panel);
+  transition:border .2s,background .2s;
+}
+
+.faq-item:hover{
+  border-color:rgba(112,212,255,.4);
+  background:var(--panel-light);
+}
+
+.faq-question{
+  width:100%;
   display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:9px;
-}
-.tag{
-  padding:3px 8px;
-  border-radius:999px;
-  background:#173653;
-  color:#a8dcff;
-  font-size:10px;
-  font-weight:800;
-}
-.copy-button{
-  min-height:35px;
-  padding:7px 12px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#102b48;
-  color:var(--blue);
-  font-size:11px;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px;
+  border:0;
+  background:transparent;
+  color:var(--white);
+  text-align:left;
+  font-size:14px;
   font-weight:800;
   cursor:pointer;
 }
-.copy-button:active{transform:scale(.96)}
+
+.faq-question span:last-child{
+  color:var(--blue);
+  font-size:20px;
+  transition:transform .2s;
+}
+
+.faq-item.active .faq-question span:last-child{
+  transform:rotate(45deg);
+}
+
+.faq-answer{
+  display:none;
+  padding:0 17px 17px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.faq-item.active .faq-answer{display:block}
+
+.faq-answer strong{color:var(--blue)}
+
+.faq-answer a{
+  color:var(--blue);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
 .empty{
   display:none;
   padding:35px 15px;
@@ -202,8 +254,9 @@ button,input,select{font:inherit}
   color:var(--muted);
   text-align:center;
 }
+
 .notice{
-  margin-top:24px;
+  margin-top:25px;
   padding:15px;
   border:1px solid var(--line);
   border-radius:13px;
@@ -211,12 +264,47 @@ button,input,select{font:inherit}
   color:var(--muted);
   font-size:12px;
 }
+
 .notice strong{color:var(--blue)}
+
+.contact{
+  margin-top:25px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(135deg,#0d2039,#102b4a);
+  text-align:center;
+}
+
+.contact h2{
+  margin:0 0 7px;
+  font-size:19px;
+}
+
+.contact p{
+  margin:0 auto 15px;
+  max-width:480px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.contact a{
+  display:inline-block;
+  padding:10px 17px;
+  border:1px solid rgba(112,212,255,.3);
+  border-radius:10px;
+  background:#12395b;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:850;
+}
+
 .footer{
   padding:28px 0;
   border-top:1px solid var(--line);
   background:#091a30;
 }
+
 .footer-content{
   display:flex;
   align-items:center;
@@ -225,20 +313,23 @@ button,input,select{font:inherit}
   color:var(--muted);
   font-size:12px;
 }
+
 .footer a{color:var(--blue)}
+
 @media(max-width:600px){
   .hero{padding:55px 0 35px}
   .hero p{font-size:13px}
   .toolbar{grid-template-columns:1fr}
-  .command-card{gap:10px;padding:13px}
-  .command-symbol{width:38px;height:38px;flex-basis:38px}
-  .command-name{font-size:13px}
-  .command-description{font-size:11px}
-  .copy-button{padding:7px 9px;font-size:10px}
-  .footer-content{flex-direction:column;align-items:flex-start}
+  .faq-question{padding:14px;font-size:13px}
+  .faq-answer{padding:0 14px 14px;font-size:12px}
+  .footer-content{
+    flex-direction:column;
+    align-items:flex-start;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -247,98 +338,288 @@ button,input,select{font:inherit}
       <img src="iconos/Kiro-icon.jpg" alt="Kiro">
       Kiro <span>✦</span>
     </a>
+
     <a class="back" href="index.html">← Volver al inicio</a>
   </div>
 </header>
 
 <main>
-  <section class="container hero">
-    <span class="eyebrow">✦ Comandos de Kiro</span>
-    <h1>¿Qué puedo <span>hacer</span>?</h1>
+
+<section class="container hero">
+  <span class="eyebrow">✦ Centro de ayuda de Kiro</span>
+
+  <h1>¿Tienes alguna <span>duda</span>?</h1>
+
+  <p>
+    Aquí encontrarás respuestas a las preguntas más frecuentes
+    sobre Kiro, sus comandos, su invitación y su Dashboard.
+  </p>
+
+  <div class="intro">
+    <img src="iconos/Kiro-icon.jpg" alt="Kiro">
+
     <p>
-      Explora los comandos disponibles de Kiro.
-      Aquí encontrarás sus nombres y una breve explicación
-      de lo que hace cada uno.
+      ¡Hola! Soy Kiro. He preparado esta pequeña sección
+      para resolver tus dudas. Si algo no queda claro,
+      puedes consultar esta página cuando quieras.
     </p>
+  </div>
+</section>
 
-    <div class="intro">
-      <img src="iconos/Kiro-icon.jpg" alt="Kiro">
-      <p>
-        ¡Hola! Estos son mis comandos actuales.
-        Mi lista irá creciendo conforme vaya aprendiendo
-        nuevas formas de ayudar a tu servidor.
-      </p>
-    </div>
-  </section>
+<section class="container faq-section">
 
-  <section class="container commands-section">
-    <div class="toolbar">
-      <input
-        class="search-box"
-        id="searchInput"
-        type="search"
-        placeholder="⌕ Buscar un comando..."
-        aria-label="Buscar comandos">
+  <div class="toolbar">
+    <input
+      class="search-box"
+      id="searchInput"
+      type="search"
+      placeholder="⌕ Buscar una pregunta..."
+      aria-label="Buscar preguntas">
 
-      <select class="category" id="categoryFilter" aria-label="Filtrar por categoría">
-        <option value="all">Todas las categorías</option>
-        <option value="ayuda">Ayuda</option>
-        <option value="clasificacion">Clasificación</option>
-      </select>
-    </div>
+    <select class="category" id="categoryFilter"
+      aria-label="Filtrar por categoría">
 
-    <p class="results-label" id="resultsLabel">2 comandos disponibles</p>
+      <option value="all">Todas las categorías</option>
+      <option value="general">Sobre Kiro</option>
+      <option value="invitation">Invitación</option>
+      <option value="commands">Comandos</option>
+      <option value="dashboard">Dashboard</option>
+      <option value="problems">Problemas</option>
+    </select>
+  </div>
 
-    <div class="command-list" id="commandList">
+  <p class="results-label" id="resultsLabel">
+    10 preguntas disponibles
+  </p>
 
-      <article class="command-card"
-        data-name="help ayuda informacion"
-        data-category="ayuda">
-        <div class="command-symbol">/</div>
-        <div class="command-info">
-          <h2 class="command-name"><code>!help</code></h2>
-          <p class="command-description">
-            Muestra el menú de ayuda de Kiro.
-          </p>
-          <div class="command-meta">
-            <span class="tag">Ayuda</span>
-            <span class="tag">!help</span>
-            <span class="tag">/help</span>
+  <div id="faqContainer">
+
+    <!-- SOBRE KIRO -->
+
+    <section class="faq-group" data-group="general">
+      <h2 class="group-title">
+        <span>❄</span> Sobre Kiro
+      </h2>
+
+      <div class="faq-list">
+
+        <article class="faq-item" data-category="general"
+          data-search="qué es kiro bot discord">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Qué es Kiro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Kiro es un bot multifunción para Discord.
+            Está diseñado para ofrecer herramientas y funciones
+            que ayuden a administrar y mejorar la experiencia
+            de una comunidad.
           </div>
-        </div>
-        <button class="copy-button" data-copy="!help" type="button">Copiar</button>
-      </article>
+        </article>
 
-      <article class="command-card"
-        data-name="globaltop top ranking clasificacion global"
-        data-category="clasificacion">
-        <div class="command-symbol">♛</div>
-        <div class="command-info">
-          <h2 class="command-name"><code>!globaltop</code></h2>
-          <p class="command-description">
-            Consulta la clasificación global de usuarios.
-          </p>
-          <div class="command-meta">
-            <span class="tag">Clasificación</span>
-            <span class="tag">!globaltop</span>
-            <span class="tag">/top_global</span>
+        <article class="faq-item" data-category="general"
+          data-search="qué funciones tiene puede hacer kiro">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Qué funciones tiene Kiro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Kiro está desarrollando diferentes módulos,
+            entre ellos moderación, seguridad, bienvenida,
+            tickets, economía y diversión.
+            La disponibilidad de cada función dependerá
+            de su implementación.
           </div>
-        </div>
-        <button class="copy-button" data-copy="!globaltop" type="button">Copiar</button>
-      </article>
+        </article>
 
-    </div>
+      </div>
+    </section>
 
-    <div class="empty" id="emptyMessage">
-      No encontramos comandos que coincidan con tu búsqueda.
-    </div>
+    <!-- INVITACIÓN -->
 
-    <div class="notice">
-      <strong>Nota:</strong> Kiro continúa en desarrollo.
-      Algunos módulos y comandos todavía no están disponibles.
-      Esta página se actualizará a medida que se incorporen nuevas funciones.
-    </div>
-  </section>
+    <section class="faq-group" data-group="invitation">
+      <h2 class="group-title">
+        <span>✦</span> Invitación
+      </h2>
+
+      <div class="faq-list">
+
+        <article class="faq-item" data-category="invitation"
+          data-search="cómo invitar añadir agregar kiro servidor discord">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Cómo puedo añadir Kiro a mi servidor?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Puedes utilizar el botón
+            <strong>Añadir Kiro a Discord</strong>
+            disponible en la página principal.
+            Después, selecciona el servidor donde deseas instalarlo
+            y autoriza los permisos solicitados.
+            Necesitas tener permisos suficientes para añadir bots.
+          </div>
+        </article>
+
+        <article class="faq-item" data-category="invitation"
+          data-search="necesito permisos administrador invitar instalar kiro">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Necesito permisos para invitar a Kiro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Sí. Discord requiere que tengas autorización
+            para administrar el servidor o añadir aplicaciones.
+            Si no tienes esos permisos, tendrás que pedir ayuda
+            a un administrador.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- COMANDOS -->
+
+    <section class="faq-group" data-group="commands">
+      <h2 class="group-title">
+        <span>⌘</span> Comandos
+      </h2>
+
+      <div class="faq-list">
+
+        <article class="faq-item" data-category="commands"
+          data-search="cómo usar ejecutar escribir comandos kiro">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Cómo utilizo los comandos de Kiro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Escribe el comando en un canal de texto donde Kiro
+            tenga permiso para leer y enviar mensajes.
+            Por ejemplo: <strong>!help</strong>.
+            También puedes consultar la
+            <a href="comandos.html">lista de comandos</a>.
+          </div>
+        </article>
+
+        <article class="faq-item" data-category="commands"
+          data-search="dónde ver lista comandos disponibles help">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Dónde puedo consultar los comandos disponibles?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Puedes visitar la sección
+            <a href="comandos.html">Comandos de Kiro</a>,
+            donde encontrarás los comandos que se han publicado
+            hasta el momento.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section class="faq-group" data-group="dashboard">
+      <h2 class="group-title">
+        <span>⚙</span> Dashboard
+      </h2>
+
+      <div class="faq-list">
+
+        <article class="faq-item" data-category="dashboard"
+          data-search="qué es dashboard panel configuración">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Qué es el Dashboard de Kiro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Es el panel web de Kiro. Desde allí se podrá acceder
+            a las herramientas de configuración y administración
+            de los servidores compatibles.
+          </div>
+        </article>
+
+        <article class="faq-item" data-category="dashboard"
+          data-search="por qué no puedo entrar dashboard permisos servidor">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Por qué no puedo entrar al Dashboard?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Para acceder necesitas iniciar sesión con Discord
+            y administrar al menos un servidor donde Kiro
+            esté instalado.
+            Si no cumples esas condiciones, el acceso estará restringido.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PROBLEMAS -->
+
+    <section class="faq-group" data-group="problems">
+      <h2 class="group-title">
+        <span>⚠</span> Problemas
+      </h2>
+
+      <div class="faq-list">
+
+        <article class="faq-item" data-category="problems"
+          data-search="kiro no responde comando bot desconectado">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Qué hago si Kiro no responde?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Primero comprueba que Kiro esté conectado a Discord.
+            También revisa que tenga permisos para ver el canal,
+            leer mensajes y responder.
+            Si el problema continúa, puede tratarse de un fallo
+            temporal del bot.
+          </div>
+        </article>
+
+        <article class="faq-item" data-category="problems"
+          data-search="comando no funciona error permisos">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>¿Por qué un comando no funciona?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Comprueba que estés escribiendo correctamente el comando
+            y que esté disponible.
+            Algunos comandos pueden requerir permisos específicos
+            o todavía no estar implementados.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No encontramos preguntas que coincidan con tu búsqueda.
+  </div>
+
+  <div class="notice">
+    <strong>Nota:</strong> Kiro continúa en desarrollo.
+    Esta sección podrá actualizarse cuando se incorporen
+    nuevas funciones, herramientas y respuestas.
+  </div>
+
+  <div class="contact">
+    <h2>¿Todavía tienes dudas? ❄️</h2>
+    <p>
+      Estamos trabajando para que Kiro sea cada vez mejor.
+      Próximamente habrá más recursos para ayudarte.
+    </p>
+    <a href="index.html">Volver a la página principal</a>
+  </div>
+
+</section>
 </main>
 
 <footer class="footer">
@@ -351,47 +632,69 @@ button,input,select{font:inherit}
 <script>
 const searchInput=document.getElementById("searchInput");
 const categoryFilter=document.getElementById("categoryFilter");
-const cards=[...document.querySelectorAll(".command-card")];
+const items=[...document.querySelectorAll(".faq-item")];
+const groups=[...document.querySelectorAll(".faq-group")];
 const resultsLabel=document.getElementById("resultsLabel");
 const emptyMessage=document.getElementById("emptyMessage");
 
-function filterCommands(){
+function filterQuestions(){
   const query=searchInput.value.trim().toLowerCase();
   const category=categoryFilter.value;
   let visible=0;
 
-  cards.forEach(card=>{
-    const name=card.dataset.name.toLowerCase();
-    const cardCategory=card.dataset.category;
-    const matchesText=name.includes(query);
-    const matchesCategory=category==="all"||category===cardCategory;
+  items.forEach(item=>{
+    const searchText=(
+      item.dataset.search+" "+item.textContent
+    ).toLowerCase();
+
+    const matchesText=searchText.includes(query);
+    const matchesCategory=
+      category==="all"||item.dataset.category===category;
+
     const show=matchesText&&matchesCategory;
 
-    card.style.display=show?"flex":"none";
-    if(show)visible++;
+    item.style.display=show?"block":"none";
+
+    if(show){
+      visible++;
+    }else{
+      item.classList.remove("active");
+      item.querySelector(".faq-question").setAttribute(
+        "aria-expanded","false"
+      );
+    }
+  });
+
+  groups.forEach(group=>{
+    const hasVisible=[...group.querySelectorAll(".faq-item")]
+      .some(item=>item.style.display!=="none");
+
+    group.style.display=hasVisible?"block":"none";
   });
 
   resultsLabel.textContent=visible+
-    (visible===1?" comando disponible":" comandos disponibles");
+    (visible===1?" pregunta disponible":" preguntas disponibles");
+
   emptyMessage.style.display=visible===0?"block":"none";
 }
 
-searchInput.addEventListener("input",filterCommands);
-categoryFilter.addEventListener("change",filterCommands);
+document.querySelectorAll(".faq-question").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const item=button.closest(".faq-item");
+    const wasActive=item.classList.contains("active");
 
-document.querySelectorAll(".copy-button").forEach(button=>{
-  button.addEventListener("click",async()=>{
-    const original=button.textContent;
-    try{
-      await navigator.clipboard.writeText(button.dataset.copy);
-      button.textContent="¡Copiado!";
-    }catch(error){
-      button.textContent="No disponible";
-    }
-    setTimeout(()=>button.textContent=original,1500);
+    item.classList.toggle("active",!wasActive);
+
+    button.setAttribute(
+      "aria-expanded",
+      String(!wasActive)
+    );
   });
 });
+
+searchInput.addEventListener("input",filterQuestions);
+categoryFilter.addEventListener("change",filterQuestions);
 </script>
 
 </body>
-  </html>
+</html>
